@@ -1,0 +1,3650 @@
+{
+  "weights": {
+    "queen": {
+      "label": "Queen Contiguity (Row-Standardized W)",
+      "directed_links": 116,
+      "undirected_pairs": 58,
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          9,
+          19
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          13,
+          23
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          8
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          9
+        ],
+        [
+          19,
+          17
+        ],
+        [
+          19,
+          18
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          20,
+          19
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          19
+        ],
+        [
+          21,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          22,
+          20
+        ],
+        [
+          22,
+          21
+        ],
+        [
+          23,
+          10
+        ],
+        [
+          23,
+          12
+        ],
+        [
+          23,
+          13
+        ]
+      ],
+      "pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          9,
+          19
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          13,
+          23
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          21,
+          22
+        ]
+      ]
+    },
+    "rook": {
+      "label": "Rook Contiguity (Shared Border > 0)",
+      "directed_links": 112,
+      "undirected_pairs": 56,
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          9,
+          19
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          13,
+          23
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          8
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          9
+        ],
+        [
+          19,
+          17
+        ],
+        [
+          19,
+          18
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          20,
+          19
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          19
+        ],
+        [
+          21,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          22,
+          21
+        ],
+        [
+          23,
+          10
+        ],
+        [
+          23,
+          12
+        ],
+        [
+          23,
+          13
+        ]
+      ],
+      "pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          9,
+          19
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          13,
+          23
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ]
+      ]
+    },
+    "knn4": {
+      "label": "k-Nearest Neighbors (k = 4, Centroids)",
+      "directed_links": 92,
+      "undirected_pairs": null,
+      "edges": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          13,
+          23
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          9
+        ],
+        [
+          19,
+          17
+        ],
+        [
+          19,
+          18
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          20,
+          19
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          21,
+          18
+        ],
+        [
+          21,
+          19
+        ],
+        [
+          21,
+          20
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          22,
+          20
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          12
+        ],
+        [
+          23,
+          13
+        ],
+        [
+          23,
+          15
+        ]
+      ]
+    }
+  },
+  "moran_sensitivity": [
+    {
+      "group": "Cohort",
+      "variable": "p_u15",
+      "label": "Children (<15) Share",
+      "queen_I": 0.47475,
+      "queen_p": 0.001,
+      "rook_I": 0.486237,
+      "rook_p": 0.001,
+      "knn4_I": 0.46687,
+      "knn4_p": 0.001
+    },
+    {
+      "group": "Cohort",
+      "variable": "p_15_29",
+      "label": "Youth (15–29) Share",
+      "queen_I": 0.068069,
+      "queen_p": 0.602,
+      "rook_I": 0.088476,
+      "rook_p": 0.506,
+      "knn4_I": 0.192906,
+      "knn4_p": 0.119
+    },
+    {
+      "group": "Cohort",
+      "variable": "p_30_49",
+      "label": "Prime Working (30–49) Share",
+      "queen_I": -0.038791,
+      "queen_p": 0.8,
+      "rook_I": -0.024695,
+      "rook_p": 0.857,
+      "knn4_I": 0.088176,
+      "knn4_p": 0.497
+    },
+    {
+      "group": "Cohort",
+      "variable": "p_50_64",
+      "label": "Mature Working (50–64) Share",
+      "queen_I": -0.111378,
+      "queen_p": 0.365,
+      "rook_I": -0.088769,
+      "rook_p": 0.517,
+      "knn4_I": -0.145163,
+      "knn4_p": 0.257
+    },
+    {
+      "group": "Cohort",
+      "variable": "p_65p",
+      "label": "Seniors (65+) Share",
+      "queen_I": 0.010014,
+      "queen_p": 0.954,
+      "rook_I": 0.002176,
+      "rook_p": 0.985,
+      "knn4_I": 0.015815,
+      "knn4_p": 0.894
+    },
+    {
+      "group": "Predictor",
+      "variable": "share_academic",
+      "label": "Academic Attainment Share",
+      "queen_I": 0.331817,
+      "queen_p": 0.008,
+      "rook_I": 0.332963,
+      "rook_p": 0.007,
+      "knn4_I": 0.235267,
+      "knn4_p": 0.05
+    },
+    {
+      "group": "Predictor",
+      "variable": "avg_dwelling_size",
+      "label": "Average Dwelling Size (m²)",
+      "queen_I": 0.040787,
+      "queen_p": 0.764,
+      "rook_I": 0.051727,
+      "rook_p": 0.726,
+      "knn4_I": 0.024137,
+      "knn4_p": 0.859
+    },
+    {
+      "group": "Predictor",
+      "variable": "share_migration",
+      "label": "Migration Background Share",
+      "queen_I": 0.069868,
+      "queen_p": 0.612,
+      "rook_I": 0.078454,
+      "rook_p": 0.56,
+      "knn4_I": 0.047728,
+      "knn4_p": 0.69
+    },
+    {
+      "group": "Predictor",
+      "variable": "share_municipal",
+      "label": "Municipal Housing Share",
+      "queen_I": 0.405863,
+      "queen_p": 0.001,
+      "rook_I": 0.413537,
+      "rook_p": 0.001,
+      "knn4_I": 0.301732,
+      "knn4_p": 0.011
+    },
+    {
+      "group": "Predictor",
+      "variable": "share_mid_flat",
+      "label": "Mid-Sized Dwellings (60–110 m²)",
+      "queen_I": 0.2564,
+      "queen_p": 0.04,
+      "rook_I": 0.275527,
+      "rook_p": 0.025,
+      "knn4_I": 0.129959,
+      "knn4_p": 0.308
+    },
+    {
+      "group": "Residual_6Var",
+      "variable": "res6_ilr_1",
+      "label": "Open 5-Var Resid: ILR z1 (Young/30+)",
+      "queen_I": 0.318129,
+      "queen_p": 0.004,
+      "rook_I": 0.3179,
+      "rook_p": 0.002,
+      "knn4_I": 0.173868,
+      "knn4_p": 0.152
+    },
+    {
+      "group": "Residual_6Var",
+      "variable": "res6_ilr_2",
+      "label": "Open 5-Var Resid: ILR z2 (<15/15–29)",
+      "queen_I": -0.102701,
+      "queen_p": 0.439,
+      "rook_I": -0.064942,
+      "rook_p": 0.637,
+      "knn4_I": 0.106261,
+      "knn4_p": 0.428
+    },
+    {
+      "group": "Residual_6Var",
+      "variable": "res6_ilr_3",
+      "label": "Open 5-Var Resid: ILR z3 (Work/65+)",
+      "queen_I": -0.031931,
+      "queen_p": 0.809,
+      "rook_I": 0.026714,
+      "rook_p": 0.845,
+      "knn4_I": -0.089471,
+      "knn4_p": 0.502
+    },
+    {
+      "group": "Residual_6Var",
+      "variable": "res6_ilr_4",
+      "label": "Open 5-Var Resid: ILR z4 (30–49/50–64)",
+      "queen_I": -0.145729,
+      "queen_p": 0.246,
+      "rook_I": -0.158813,
+      "rook_p": 0.232,
+      "knn4_I": -0.218775,
+      "knn4_p": 0.06
+    },
+    {
+      "group": "Residual_6Var_CLR",
+      "variable": "res6_clr_u15",
+      "label": "Open 5-Var Resid: CLR <15",
+      "queen_I": 0.081153,
+      "queen_p": 0.52,
+      "rook_I": 0.106381,
+      "rook_p": 0.436,
+      "knn4_I": 0.155674,
+      "knn4_p": 0.225
+    },
+    {
+      "group": "Residual_6Var_CLR",
+      "variable": "res6_clr_15_29",
+      "label": "Open 5-Var Resid: CLR 15–29",
+      "queen_I": -0.12534,
+      "queen_p": 0.353,
+      "rook_I": -0.090706,
+      "rook_p": 0.48,
+      "knn4_I": 0.077345,
+      "knn4_p": 0.561
+    },
+    {
+      "group": "Residual_6Var_CLR",
+      "variable": "res6_clr_30_49",
+      "label": "Open 5-Var Resid: CLR 30–49",
+      "queen_I": 0.079379,
+      "queen_p": 0.562,
+      "rook_I": 0.119796,
+      "rook_p": 0.36,
+      "knn4_I": 0.185559,
+      "knn4_p": 0.138
+    },
+    {
+      "group": "Residual_6Var_CLR",
+      "variable": "res6_clr_50_64",
+      "label": "Open 5-Var Resid: CLR 50–64",
+      "queen_I": 0.175407,
+      "queen_p": 0.152,
+      "rook_I": 0.167296,
+      "rook_p": 0.199,
+      "knn4_I": -0.048313,
+      "knn4_p": 0.722
+    },
+    {
+      "group": "Residual_6Var_CLR",
+      "variable": "res6_clr_65p",
+      "label": "Open 5-Var Resid: CLR 65+",
+      "queen_I": -0.017771,
+      "queen_p": 0.894,
+      "rook_I": 0.026047,
+      "rook_p": 0.854,
+      "knn4_I": -0.110413,
+      "knn4_p": 0.371
+    }
+  ],
+  "lisa_clusters": [
+    {
+      "dist_num": 1,
+      "district_name": "1. Innere Stadt",
+      "variable": "p_u15",
+      "local_I": 1.278147,
+      "p_sim": 0.005,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Low-Low"
+    },
+    {
+      "dist_num": 2,
+      "district_name": "2. Leopoldstadt",
+      "variable": "p_u15",
+      "local_I": 0.118175,
+      "p_sim": 0.409,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 3,
+      "district_name": "3. Landstraße",
+      "variable": "p_u15",
+      "local_I": -0.091719,
+      "p_sim": 0.571,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 4,
+      "district_name": "4. Wieden",
+      "variable": "p_u15",
+      "local_I": 0.456981,
+      "p_sim": 0.156,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 5,
+      "district_name": "5. Margareten",
+      "variable": "p_u15",
+      "local_I": 0.151852,
+      "p_sim": 0.701,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 6,
+      "district_name": "6. Mariahilf",
+      "variable": "p_u15",
+      "local_I": 1.214553,
+      "p_sim": 0.04,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Low-Low"
+    },
+    {
+      "dist_num": 7,
+      "district_name": "7. Neubau",
+      "variable": "p_u15",
+      "local_I": 1.362733,
+      "p_sim": 0.012,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Low-Low"
+    },
+    {
+      "dist_num": 8,
+      "district_name": "8. Josefstadt",
+      "variable": "p_u15",
+      "local_I": 1.091786,
+      "p_sim": 0.052,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 9,
+      "district_name": "9. Alsergrund",
+      "variable": "p_u15",
+      "local_I": 0.27458,
+      "p_sim": 0.481,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 10,
+      "district_name": "10. Favoriten",
+      "variable": "p_u15",
+      "local_I": 0.288628,
+      "p_sim": 0.539,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 11,
+      "district_name": "11. Simmering",
+      "variable": "p_u15",
+      "local_I": 1.127138,
+      "p_sim": 0.138,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 12,
+      "district_name": "12. Meidling",
+      "variable": "p_u15",
+      "local_I": 0.00104,
+      "p_sim": 0.996,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 13,
+      "district_name": "13. Hietzing",
+      "variable": "p_u15",
+      "local_I": 0.144846,
+      "p_sim": 0.464,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 14,
+      "district_name": "14. Penzing",
+      "variable": "p_u15",
+      "local_I": 0.003149,
+      "p_sim": 0.989,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 15,
+      "district_name": "15. Rudolfsheim-Fünfhaus",
+      "variable": "p_u15",
+      "local_I": 0.170824,
+      "p_sim": 0.394,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 16,
+      "district_name": "16. Ottakring",
+      "variable": "p_u15",
+      "local_I": -0.013393,
+      "p_sim": 0.173,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 17,
+      "district_name": "17. Hernals",
+      "variable": "p_u15",
+      "local_I": -0.057762,
+      "p_sim": 0.372,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 18,
+      "district_name": "18. Währing",
+      "variable": "p_u15",
+      "local_I": -0.029864,
+      "p_sim": 0.697,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 19,
+      "district_name": "19. Döbling",
+      "variable": "p_u15",
+      "local_I": 0.039921,
+      "p_sim": 0.662,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 20,
+      "district_name": "20. Brigittenau",
+      "variable": "p_u15",
+      "local_I": 0.140514,
+      "p_sim": 0.248,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 21,
+      "district_name": "21. Floridsdorf",
+      "variable": "p_u15",
+      "local_I": 0.910746,
+      "p_sim": 0.193,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 22,
+      "district_name": "22. Donaustadt",
+      "variable": "p_u15",
+      "local_I": 1.413666,
+      "p_sim": 0.028,
+      "quadrant": "High-High",
+      "cluster_p05": "High-High"
+    },
+    {
+      "dist_num": 23,
+      "district_name": "23. Liesing",
+      "variable": "p_u15",
+      "local_I": 0.922701,
+      "p_sim": 0.223,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 1,
+      "district_name": "1. Innere Stadt",
+      "variable": "p_15_29",
+      "local_I": -1.315315,
+      "p_sim": 0.002,
+      "quadrant": "Low-High",
+      "cluster_p05": "Low-High"
+    },
+    {
+      "dist_num": 2,
+      "district_name": "2. Leopoldstadt",
+      "variable": "p_15_29",
+      "local_I": -0.020204,
+      "p_sim": 0.903,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 3,
+      "district_name": "3. Landstraße",
+      "variable": "p_15_29",
+      "local_I": -0.055155,
+      "p_sim": 0.635,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 4,
+      "district_name": "4. Wieden",
+      "variable": "p_15_29",
+      "local_I": 0.032792,
+      "p_sim": 0.642,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 5,
+      "district_name": "5. Margareten",
+      "variable": "p_15_29",
+      "local_I": 0.387724,
+      "p_sim": 0.471,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 6,
+      "district_name": "6. Mariahilf",
+      "variable": "p_15_29",
+      "local_I": 0.301223,
+      "p_sim": 0.382,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 7,
+      "district_name": "7. Neubau",
+      "variable": "p_15_29",
+      "local_I": 0.394508,
+      "p_sim": 0.293,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 8,
+      "district_name": "8. Josefstadt",
+      "variable": "p_15_29",
+      "local_I": 0.381119,
+      "p_sim": 0.572,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 9,
+      "district_name": "9. Alsergrund",
+      "variable": "p_15_29",
+      "local_I": -0.053998,
+      "p_sim": 0.929,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 10,
+      "district_name": "10. Favoriten",
+      "variable": "p_15_29",
+      "local_I": 0.000923,
+      "p_sim": 0.978,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 11,
+      "district_name": "11. Simmering",
+      "variable": "p_15_29",
+      "local_I": -0.00424,
+      "p_sim": 0.968,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 12,
+      "district_name": "12. Meidling",
+      "variable": "p_15_29",
+      "local_I": -0.015628,
+      "p_sim": 0.825,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 13,
+      "district_name": "13. Hietzing",
+      "variable": "p_15_29",
+      "local_I": 0.745386,
+      "p_sim": 0.426,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 14,
+      "district_name": "14. Penzing",
+      "variable": "p_15_29",
+      "local_I": 0.383428,
+      "p_sim": 0.486,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 15,
+      "district_name": "15. Rudolfsheim-Fünfhaus",
+      "variable": "p_15_29",
+      "local_I": -0.169473,
+      "p_sim": 0.617,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 16,
+      "district_name": "16. Ottakring",
+      "variable": "p_15_29",
+      "local_I": 0.012657,
+      "p_sim": 0.319,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 17,
+      "district_name": "17. Hernals",
+      "variable": "p_15_29",
+      "local_I": -0.041469,
+      "p_sim": 0.594,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 18,
+      "district_name": "18. Währing",
+      "variable": "p_15_29",
+      "local_I": -0.064904,
+      "p_sim": 0.72,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 19,
+      "district_name": "19. Döbling",
+      "variable": "p_15_29",
+      "local_I": -0.26053,
+      "p_sim": 0.514,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 20,
+      "district_name": "20. Brigittenau",
+      "variable": "p_15_29",
+      "local_I": -0.019245,
+      "p_sim": 0.932,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 21,
+      "district_name": "21. Floridsdorf",
+      "variable": "p_15_29",
+      "local_I": 0.106691,
+      "p_sim": 0.744,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 22,
+      "district_name": "22. Donaustadt",
+      "variable": "p_15_29",
+      "local_I": -0.025528,
+      "p_sim": 0.925,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 23,
+      "district_name": "23. Liesing",
+      "variable": "p_15_29",
+      "local_I": 0.864819,
+      "p_sim": 0.293,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 1,
+      "district_name": "1. Innere Stadt",
+      "variable": "p_50_64",
+      "local_I": -2.268415,
+      "p_sim": 0.004,
+      "quadrant": "High-Low",
+      "cluster_p05": "High-Low"
+    },
+    {
+      "dist_num": 2,
+      "district_name": "2. Leopoldstadt",
+      "variable": "p_50_64",
+      "local_I": -0.342341,
+      "p_sim": 0.349,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 3,
+      "district_name": "3. Landstraße",
+      "variable": "p_50_64",
+      "local_I": -0.106287,
+      "p_sim": 0.619,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 4,
+      "district_name": "4. Wieden",
+      "variable": "p_50_64",
+      "local_I": -0.008317,
+      "p_sim": 0.77,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 5,
+      "district_name": "5. Margareten",
+      "variable": "p_50_64",
+      "local_I": 0.283511,
+      "p_sim": 0.501,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 6,
+      "district_name": "6. Mariahilf",
+      "variable": "p_50_64",
+      "local_I": -0.02215,
+      "p_sim": 0.817,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 7,
+      "district_name": "7. Neubau",
+      "variable": "p_50_64",
+      "local_I": -0.128911,
+      "p_sim": 0.532,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 8,
+      "district_name": "8. Josefstadt",
+      "variable": "p_50_64",
+      "local_I": -0.092814,
+      "p_sim": 0.815,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 9,
+      "district_name": "9. Alsergrund",
+      "variable": "p_50_64",
+      "local_I": -0.193342,
+      "p_sim": 0.758,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 10,
+      "district_name": "10. Favoriten",
+      "variable": "p_50_64",
+      "local_I": 0.138945,
+      "p_sim": 0.544,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 11,
+      "district_name": "11. Simmering",
+      "variable": "p_50_64",
+      "local_I": 0.005318,
+      "p_sim": 0.616,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 12,
+      "district_name": "12. Meidling",
+      "variable": "p_50_64",
+      "local_I": 0.035754,
+      "p_sim": 0.742,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 13,
+      "district_name": "13. Hietzing",
+      "variable": "p_50_64",
+      "local_I": 0.177822,
+      "p_sim": 0.778,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 14,
+      "district_name": "14. Penzing",
+      "variable": "p_50_64",
+      "local_I": 0.225485,
+      "p_sim": 0.683,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 15,
+      "district_name": "15. Rudolfsheim-Fünfhaus",
+      "variable": "p_50_64",
+      "local_I": -0.205329,
+      "p_sim": 0.447,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 16,
+      "district_name": "16. Ottakring",
+      "variable": "p_50_64",
+      "local_I": -0.082861,
+      "p_sim": 0.553,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 17,
+      "district_name": "17. Hernals",
+      "variable": "p_50_64",
+      "local_I": 0.044202,
+      "p_sim": 0.536,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 18,
+      "district_name": "18. Währing",
+      "variable": "p_50_64",
+      "local_I": 0.096812,
+      "p_sim": 0.238,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 19,
+      "district_name": "19. Döbling",
+      "variable": "p_50_64",
+      "local_I": -0.123938,
+      "p_sim": 0.376,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 20,
+      "district_name": "20. Brigittenau",
+      "variable": "p_50_64",
+      "local_I": 0.029896,
+      "p_sim": 0.741,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 21,
+      "district_name": "21. Floridsdorf",
+      "variable": "p_50_64",
+      "local_I": 0.061146,
+      "p_sim": 0.873,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 22,
+      "district_name": "22. Donaustadt",
+      "variable": "p_50_64",
+      "local_I": -0.14692,
+      "p_sim": 0.776,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 23,
+      "district_name": "23. Liesing",
+      "variable": "p_50_64",
+      "local_I": 0.061049,
+      "p_sim": 0.78,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 1,
+      "district_name": "1. Innere Stadt",
+      "variable": "p_65p",
+      "local_I": -0.838606,
+      "p_sim": 0.398,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 2,
+      "district_name": "2. Leopoldstadt",
+      "variable": "p_65p",
+      "local_I": 0.033456,
+      "p_sim": 0.906,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 3,
+      "district_name": "3. Landstraße",
+      "variable": "p_65p",
+      "local_I": -0.045525,
+      "p_sim": 0.783,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 4,
+      "district_name": "4. Wieden",
+      "variable": "p_65p",
+      "local_I": 0.034483,
+      "p_sim": 0.673,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 5,
+      "district_name": "5. Margareten",
+      "variable": "p_65p",
+      "local_I": 0.260307,
+      "p_sim": 0.595,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 6,
+      "district_name": "6. Mariahilf",
+      "variable": "p_65p",
+      "local_I": -0.011708,
+      "p_sim": 0.897,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 7,
+      "district_name": "7. Neubau",
+      "variable": "p_65p",
+      "local_I": -0.145265,
+      "p_sim": 0.502,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 8,
+      "district_name": "8. Josefstadt",
+      "variable": "p_65p",
+      "local_I": 0.017693,
+      "p_sim": 0.468,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 9,
+      "district_name": "9. Alsergrund",
+      "variable": "p_65p",
+      "local_I": -0.16785,
+      "p_sim": 0.13,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 10,
+      "district_name": "10. Favoriten",
+      "variable": "p_65p",
+      "local_I": 0.223225,
+      "p_sim": 0.417,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 11,
+      "district_name": "11. Simmering",
+      "variable": "p_65p",
+      "local_I": 0.644137,
+      "p_sim": 0.143,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 12,
+      "district_name": "12. Meidling",
+      "variable": "p_65p",
+      "local_I": 0.001228,
+      "p_sim": 0.999,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 13,
+      "district_name": "13. Hietzing",
+      "variable": "p_65p",
+      "local_I": -0.152757,
+      "p_sim": 0.896,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 14,
+      "district_name": "14. Penzing",
+      "variable": "p_65p",
+      "local_I": 0.086623,
+      "p_sim": 0.832,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 15,
+      "district_name": "15. Rudolfsheim-Fünfhaus",
+      "variable": "p_65p",
+      "local_I": -0.206278,
+      "p_sim": 0.601,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 16,
+      "district_name": "16. Ottakring",
+      "variable": "p_65p",
+      "local_I": 0.07303,
+      "p_sim": 0.666,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 17,
+      "district_name": "17. Hernals",
+      "variable": "p_65p",
+      "local_I": -0.054789,
+      "p_sim": 0.45,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 18,
+      "district_name": "18. Währing",
+      "variable": "p_65p",
+      "local_I": 0.071591,
+      "p_sim": 0.624,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 19,
+      "district_name": "19. Döbling",
+      "variable": "p_65p",
+      "local_I": -0.401749,
+      "p_sim": 0.606,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 20,
+      "district_name": "20. Brigittenau",
+      "variable": "p_65p",
+      "local_I": 0.074863,
+      "p_sim": 0.795,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 21,
+      "district_name": "21. Floridsdorf",
+      "variable": "p_65p",
+      "local_I": 0.045384,
+      "p_sim": 0.805,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 22,
+      "district_name": "22. Donaustadt",
+      "variable": "p_65p",
+      "local_I": 0.499952,
+      "p_sim": 0.109,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 23,
+      "district_name": "23. Liesing",
+      "variable": "p_65p",
+      "local_I": 0.188875,
+      "p_sim": 0.665,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 1,
+      "district_name": "1. Innere Stadt",
+      "variable": "share_mid_flat",
+      "local_I": 0.141782,
+      "p_sim": 0.864,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 2,
+      "district_name": "2. Leopoldstadt",
+      "variable": "share_mid_flat",
+      "local_I": 0.181326,
+      "p_sim": 0.537,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 3,
+      "district_name": "3. Landstraße",
+      "variable": "share_mid_flat",
+      "local_I": -0.053859,
+      "p_sim": 0.73,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 4,
+      "district_name": "4. Wieden",
+      "variable": "share_mid_flat",
+      "local_I": 0.195861,
+      "p_sim": 0.227,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 5,
+      "district_name": "5. Margareten",
+      "variable": "share_mid_flat",
+      "local_I": -0.134362,
+      "p_sim": 0.666,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 6,
+      "district_name": "6. Mariahilf",
+      "variable": "share_mid_flat",
+      "local_I": 0.000875,
+      "p_sim": 0.09,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 7,
+      "district_name": "7. Neubau",
+      "variable": "share_mid_flat",
+      "local_I": -0.213394,
+      "p_sim": 0.034,
+      "quadrant": "High-Low",
+      "cluster_p05": "High-Low"
+    },
+    {
+      "dist_num": 8,
+      "district_name": "8. Josefstadt",
+      "variable": "share_mid_flat",
+      "local_I": 0.178621,
+      "p_sim": 0.052,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 9,
+      "district_name": "9. Alsergrund",
+      "variable": "share_mid_flat",
+      "local_I": 0.328029,
+      "p_sim": 0.092,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 10,
+      "district_name": "10. Favoriten",
+      "variable": "share_mid_flat",
+      "local_I": 0.350078,
+      "p_sim": 0.32,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 11,
+      "district_name": "11. Simmering",
+      "variable": "share_mid_flat",
+      "local_I": 1.480503,
+      "p_sim": 0.071,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 12,
+      "district_name": "12. Meidling",
+      "variable": "share_mid_flat",
+      "local_I": 0.017001,
+      "p_sim": 0.885,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 13,
+      "district_name": "13. Hietzing",
+      "variable": "share_mid_flat",
+      "local_I": -0.176185,
+      "p_sim": 0.614,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 14,
+      "district_name": "14. Penzing",
+      "variable": "share_mid_flat",
+      "local_I": 0.096448,
+      "p_sim": 0.116,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 15,
+      "district_name": "15. Rudolfsheim-Fünfhaus",
+      "variable": "share_mid_flat",
+      "local_I": 0.119655,
+      "p_sim": 0.682,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 16,
+      "district_name": "16. Ottakring",
+      "variable": "share_mid_flat",
+      "local_I": 0.185877,
+      "p_sim": 0.522,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 17,
+      "district_name": "17. Hernals",
+      "variable": "share_mid_flat",
+      "local_I": 0.257432,
+      "p_sim": 0.197,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 18,
+      "district_name": "18. Währing",
+      "variable": "share_mid_flat",
+      "local_I": 0.365356,
+      "p_sim": 0.272,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 19,
+      "district_name": "19. Döbling",
+      "variable": "share_mid_flat",
+      "local_I": 0.063001,
+      "p_sim": 0.792,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 20,
+      "district_name": "20. Brigittenau",
+      "variable": "share_mid_flat",
+      "local_I": -0.194438,
+      "p_sim": 0.147,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 21,
+      "district_name": "21. Floridsdorf",
+      "variable": "share_mid_flat",
+      "local_I": 0.68343,
+      "p_sim": 0.34,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 22,
+      "district_name": "22. Donaustadt",
+      "variable": "share_mid_flat",
+      "local_I": 1.774927,
+      "p_sim": 0.03,
+      "quadrant": "High-High",
+      "cluster_p05": "High-High"
+    },
+    {
+      "dist_num": 23,
+      "district_name": "23. Liesing",
+      "variable": "share_mid_flat",
+      "local_I": 0.249224,
+      "p_sim": 0.78,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 1,
+      "district_name": "1. Innere Stadt",
+      "variable": "res6_ilr_1",
+      "local_I": 0.045611,
+      "p_sim": 0.723,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 2,
+      "district_name": "2. Leopoldstadt",
+      "variable": "res6_ilr_1",
+      "local_I": 0.040288,
+      "p_sim": 0.093,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 3,
+      "district_name": "3. Landstraße",
+      "variable": "res6_ilr_1",
+      "local_I": 0.002778,
+      "p_sim": 0.974,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 4,
+      "district_name": "4. Wieden",
+      "variable": "res6_ilr_1",
+      "local_I": 0.187759,
+      "p_sim": 0.121,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 5,
+      "district_name": "5. Margareten",
+      "variable": "res6_ilr_1",
+      "local_I": 0.408761,
+      "p_sim": 0.122,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 6,
+      "district_name": "6. Mariahilf",
+      "variable": "res6_ilr_1",
+      "local_I": 1.179148,
+      "p_sim": 0.129,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 7,
+      "district_name": "7. Neubau",
+      "variable": "res6_ilr_1",
+      "local_I": 0.591666,
+      "p_sim": 0.344,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 8,
+      "district_name": "8. Josefstadt",
+      "variable": "res6_ilr_1",
+      "local_I": 0.163928,
+      "p_sim": 0.627,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 9,
+      "district_name": "9. Alsergrund",
+      "variable": "res6_ilr_1",
+      "local_I": 1.206433,
+      "p_sim": 0.112,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 10,
+      "district_name": "10. Favoriten",
+      "variable": "res6_ilr_1",
+      "local_I": -0.063503,
+      "p_sim": 0.41,
+      "quadrant": "High-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 11,
+      "district_name": "11. Simmering",
+      "variable": "res6_ilr_1",
+      "local_I": 0.081343,
+      "p_sim": 0.511,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 12,
+      "district_name": "12. Meidling",
+      "variable": "res6_ilr_1",
+      "local_I": 0.251593,
+      "p_sim": 0.104,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 13,
+      "district_name": "13. Hietzing",
+      "variable": "res6_ilr_1",
+      "local_I": 0.209945,
+      "p_sim": 0.3,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 14,
+      "district_name": "14. Penzing",
+      "variable": "res6_ilr_1",
+      "local_I": -0.044065,
+      "p_sim": 0.937,
+      "quadrant": "Low-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 15,
+      "district_name": "15. Rudolfsheim-Fünfhaus",
+      "variable": "res6_ilr_1",
+      "local_I": -0.164587,
+      "p_sim": 0.001,
+      "quadrant": "High-Low",
+      "cluster_p05": "High-Low"
+    },
+    {
+      "dist_num": 16,
+      "district_name": "16. Ottakring",
+      "variable": "res6_ilr_1",
+      "local_I": 0.046301,
+      "p_sim": 0.563,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 17,
+      "district_name": "17. Hernals",
+      "variable": "res6_ilr_1",
+      "local_I": 0.370464,
+      "p_sim": 0.073,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 18,
+      "district_name": "18. Währing",
+      "variable": "res6_ilr_1",
+      "local_I": 1.999931,
+      "p_sim": 0.043,
+      "quadrant": "High-High",
+      "cluster_p05": "High-High"
+    },
+    {
+      "dist_num": 19,
+      "district_name": "19. Döbling",
+      "variable": "res6_ilr_1",
+      "local_I": 0.15198,
+      "p_sim": 0.005,
+      "quadrant": "High-High",
+      "cluster_p05": "High-High"
+    },
+    {
+      "dist_num": 20,
+      "district_name": "20. Brigittenau",
+      "variable": "res6_ilr_1",
+      "local_I": 0.203417,
+      "p_sim": 0.05,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 21,
+      "district_name": "21. Floridsdorf",
+      "variable": "res6_ilr_1",
+      "local_I": 0.086885,
+      "p_sim": 0.461,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 22,
+      "district_name": "22. Donaustadt",
+      "variable": "res6_ilr_1",
+      "local_I": 0.21799,
+      "p_sim": 0.67,
+      "quadrant": "High-High",
+      "cluster_p05": "Not Significant"
+    },
+    {
+      "dist_num": 23,
+      "district_name": "23. Liesing",
+      "variable": "res6_ilr_1",
+      "local_I": 0.142898,
+      "p_sim": 0.686,
+      "quadrant": "Low-Low",
+      "cluster_p05": "Not Significant"
+    }
+  ],
+  "lm_tests": [
+    {
+      "ilr_coord": "ilr_1",
+      "ilr_label": "z1: Young (<30) vs Older (30+)",
+      "test": "RSerr",
+      "statistic": 5.7154,
+      "p_value": 0.016817
+    },
+    {
+      "ilr_coord": "ilr_1",
+      "ilr_label": "z1: Young (<30) vs Older (30+)",
+      "test": "RSlag",
+      "statistic": 2.8708,
+      "p_value": 0.090203
+    },
+    {
+      "ilr_coord": "ilr_1",
+      "ilr_label": "z1: Young (<30) vs Older (30+)",
+      "test": "adjRSerr",
+      "statistic": 2.8461,
+      "p_value": 0.091596
+    },
+    {
+      "ilr_coord": "ilr_1",
+      "ilr_label": "z1: Young (<30) vs Older (30+)",
+      "test": "adjRSlag",
+      "statistic": 0.0014,
+      "p_value": 0.969832
+    },
+    {
+      "ilr_coord": "ilr_1",
+      "ilr_label": "z1: Young (<30) vs Older (30+)",
+      "test": "SARMA",
+      "statistic": 5.7168,
+      "p_value": 0.057359
+    },
+    {
+      "ilr_coord": "ilr_2",
+      "ilr_label": "z2: Children (<15) vs Youth (15-29)",
+      "test": "RSerr",
+      "statistic": 0.5957,
+      "p_value": 0.440241
+    },
+    {
+      "ilr_coord": "ilr_2",
+      "ilr_label": "z2: Children (<15) vs Youth (15-29)",
+      "test": "RSlag",
+      "statistic": 0.5188,
+      "p_value": 0.471351
+    },
+    {
+      "ilr_coord": "ilr_2",
+      "ilr_label": "z2: Children (<15) vs Youth (15-29)",
+      "test": "adjRSerr",
+      "statistic": 3.3095,
+      "p_value": 0.06888
+    },
+    {
+      "ilr_coord": "ilr_2",
+      "ilr_label": "z2: Children (<15) vs Youth (15-29)",
+      "test": "adjRSlag",
+      "statistic": 3.2327,
+      "p_value": 0.072184
+    },
+    {
+      "ilr_coord": "ilr_2",
+      "ilr_label": "z2: Children (<15) vs Youth (15-29)",
+      "test": "SARMA",
+      "statistic": 3.8283,
+      "p_value": 0.147467
+    },
+    {
+      "ilr_coord": "ilr_3",
+      "ilr_label": "z3: Working (30-64) vs Seniors (65+)",
+      "test": "RSerr",
+      "statistic": 0.0576,
+      "p_value": 0.810364
+    },
+    {
+      "ilr_coord": "ilr_3",
+      "ilr_label": "z3: Working (30-64) vs Seniors (65+)",
+      "test": "RSlag",
+      "statistic": 2.397,
+      "p_value": 0.121568
+    },
+    {
+      "ilr_coord": "ilr_3",
+      "ilr_label": "z3: Working (30-64) vs Seniors (65+)",
+      "test": "adjRSerr",
+      "statistic": 3.2436,
+      "p_value": 0.071702
+    },
+    {
+      "ilr_coord": "ilr_3",
+      "ilr_label": "z3: Working (30-64) vs Seniors (65+)",
+      "test": "adjRSlag",
+      "statistic": 5.583,
+      "p_value": 0.018135
+    },
+    {
+      "ilr_coord": "ilr_3",
+      "ilr_label": "z3: Working (30-64) vs Seniors (65+)",
+      "test": "SARMA",
+      "statistic": 5.6406,
+      "p_value": 0.059587
+    },
+    {
+      "ilr_coord": "ilr_4",
+      "ilr_label": "z4: Prime (30-49) vs Mature (50-64)",
+      "test": "RSerr",
+      "statistic": 1.1993,
+      "p_value": 0.273458
+    },
+    {
+      "ilr_coord": "ilr_4",
+      "ilr_label": "z4: Prime (30-49) vs Mature (50-64)",
+      "test": "RSlag",
+      "statistic": 1.5209,
+      "p_value": 0.217477
+    },
+    {
+      "ilr_coord": "ilr_4",
+      "ilr_label": "z4: Prime (30-49) vs Mature (50-64)",
+      "test": "adjRSerr",
+      "statistic": 0.1405,
+      "p_value": 0.70783
+    },
+    {
+      "ilr_coord": "ilr_4",
+      "ilr_label": "z4: Prime (30-49) vs Mature (50-64)",
+      "test": "adjRSlag",
+      "statistic": 0.4621,
+      "p_value": 0.496655
+    },
+    {
+      "ilr_coord": "ilr_4",
+      "ilr_label": "z4: Prime (30-49) vs Mature (50-64)",
+      "test": "SARMA",
+      "statistic": 1.6614,
+      "p_value": 0.435745
+    }
+  ],
+  "models_comparison": {
+    "overall_coda_r2": {
+      "ols": 0.886,
+      "slx": 0.9173,
+      "sar_queen": 0.8893,
+      "sem_queen": 0.883
+    },
+    "equations": [
+      {
+        "ilr_coord": "ilr_1",
+        "ilr_label": "z1: Young (<30) vs Older (30+)",
+        "AIC_OLS": -62.89,
+        "AIC_SLX": -65.28,
+        "AIC_SAR_Queen": -64.54,
+        "AIC_SEM_Queen": -67.62,
+        "AIC_SAR_kNN4": -61.07,
+        "AIC_SEM_kNN4": -62.43,
+        "SAR_rho_Queen": 0.4568,
+        "SAR_rho_p": 0.0559,
+        "SEM_lambda_Queen": 0.6917,
+        "SEM_lambda_p": 0.0095,
+        "SAR_rho_kNN4": 0.0909,
+        "SEM_lambda_kNN4": 0.3616,
+        "OLS_res_Moran_p": 0.006,
+        "SAR_res_Moran_p": 0.118,
+        "SEM_res_Moran_p": 0.77
+      },
+      {
+        "ilr_coord": "ilr_2",
+        "ilr_label": "z2: Children (<15) vs Youth (15-29)",
+        "AIC_OLS": -45.65,
+        "AIC_SLX": -39.54,
+        "AIC_SAR_Queen": -44.32,
+        "AIC_SEM_Queen": -44.61,
+        "AIC_SAR_kNN4": -58.02,
+        "AIC_SEM_kNN4": -44.93,
+        "SAR_rho_Queen": 0.2118,
+        "SAR_rho_p": 0.4113,
+        "SEM_lambda_Queen": -0.4068,
+        "SEM_lambda_p": 0.3252,
+        "SAR_rho_kNN4": 0.6309,
+        "SEM_lambda_kNN4": 0.509,
+        "OLS_res_Moran_p": 0.454,
+        "SAR_res_Moran_p": 0.286,
+        "SEM_res_Moran_p": 0.893
+      },
+      {
+        "ilr_coord": "ilr_3",
+        "ilr_label": "z3: Working (30-64) vs Seniors (65+)",
+        "AIC_OLS": -69.06,
+        "AIC_SLX": -73.08,
+        "AIC_SAR_Queen": -70.03,
+        "AIC_SEM_Queen": -67.25,
+        "AIC_SAR_kNN4": -68.62,
+        "AIC_SEM_kNN4": -69.5,
+        "SAR_rho_Queen": 0.3971,
+        "SAR_rho_p": 0.0848,
+        "SEM_lambda_Queen": -0.2412,
+        "SEM_lambda_p": 0.6657,
+        "SAR_rho_kNN4": 0.1732,
+        "SEM_lambda_kNN4": -0.962,
+        "OLS_res_Moran_p": 0.806,
+        "SAR_res_Moran_p": 0.397,
+        "SEM_res_Moran_p": 0.904
+      },
+      {
+        "ilr_coord": "ilr_4",
+        "ilr_label": "z4: Prime (30-49) vs Mature (50-64)",
+        "AIC_OLS": -97.25,
+        "AIC_SLX": -90.94,
+        "AIC_SAR_Queen": -97.21,
+        "AIC_SEM_Queen": -96.92,
+        "AIC_SAR_kNN4": -95.92,
+        "AIC_SEM_kNN4": -100.56,
+        "SAR_rho_Queen": -0.3308,
+        "SAR_rho_p": 0.1614,
+        "SEM_lambda_Queen": -0.4957,
+        "SEM_lambda_p": 0.1959,
+        "SAR_rho_kNN4": 0.1081,
+        "SEM_lambda_kNN4": -0.9445,
+        "OLS_res_Moran_p": 0.258,
+        "SAR_res_Moran_p": 0.494,
+        "SEM_res_Moran_p": 0.975
+      }
+    ]
+  },
+  "sar_impacts": [
+    {
+      "ilr_coord": "ilr_1",
+      "predictor": "share_academic",
+      "direct": 0.419464,
+      "indirect": 0.3127,
+      "total": 0.732164,
+      "p_direct": 0.12,
+      "p_indirect": 0.12,
+      "p_total": 0.12
+    },
+    {
+      "ilr_coord": "ilr_1",
+      "predictor": "avg_dwelling_size",
+      "direct": -0.009005,
+      "indirect": -0.006713,
+      "total": -0.015718,
+      "p_direct": 0.0001,
+      "p_indirect": 0.0001,
+      "p_total": 0.0001
+    },
+    {
+      "ilr_coord": "ilr_1",
+      "predictor": "share_migration",
+      "direct": 0.566515,
+      "indirect": 0.422323,
+      "total": 0.988837,
+      "p_direct": 0.005,
+      "p_indirect": 0.005,
+      "p_total": 0.005
+    },
+    {
+      "ilr_coord": "ilr_1",
+      "predictor": "share_municipal",
+      "direct": -0.231448,
+      "indirect": -0.172538,
+      "total": -0.403986,
+      "p_direct": 0.32,
+      "p_indirect": 0.32,
+      "p_total": 0.32
+    },
+    {
+      "ilr_coord": "ilr_1",
+      "predictor": "share_mid_flat",
+      "direct": 1.444738,
+      "indirect": 1.077016,
+      "total": 2.521754,
+      "p_direct": 0.0001,
+      "p_indirect": 0.0001,
+      "p_total": 0.0001
+    },
+    {
+      "ilr_coord": "ilr_2",
+      "predictor": "share_academic",
+      "direct": -1.737331,
+      "indirect": -0.445522,
+      "total": -2.182852,
+      "p_direct": 0.0001,
+      "p_indirect": 0.025,
+      "p_total": 0.0001
+    },
+    {
+      "ilr_coord": "ilr_2",
+      "predictor": "avg_dwelling_size",
+      "direct": 0.00607,
+      "indirect": 0.001556,
+      "total": 0.007626,
+      "p_direct": 0.03,
+      "p_indirect": 0.055,
+      "p_total": 0.03
+    },
+    {
+      "ilr_coord": "ilr_2",
+      "predictor": "share_migration",
+      "direct": -1.619444,
+      "indirect": -0.415291,
+      "total": -2.034734,
+      "p_direct": 0.0001,
+      "p_indirect": 0.025,
+      "p_total": 0.0001
+    },
+    {
+      "ilr_coord": "ilr_2",
+      "predictor": "share_municipal",
+      "direct": 0.899153,
+      "indirect": 0.230579,
+      "total": 1.129733,
+      "p_direct": 0.045,
+      "p_indirect": 0.07,
+      "p_total": 0.045
+    },
+    {
+      "ilr_coord": "ilr_2",
+      "predictor": "share_mid_flat",
+      "direct": -0.667829,
+      "indirect": -0.171258,
+      "total": -0.839088,
+      "p_direct": 0.025,
+      "p_indirect": 0.05,
+      "p_total": 0.025
+    },
+    {
+      "ilr_coord": "ilr_3",
+      "predictor": "share_academic",
+      "direct": 0.342911,
+      "indirect": 0.204473,
+      "total": 0.547384,
+      "p_direct": 0.05,
+      "p_indirect": 0.05,
+      "p_total": 0.05
+    },
+    {
+      "ilr_coord": "ilr_3",
+      "predictor": "avg_dwelling_size",
+      "direct": -0.012355,
+      "indirect": -0.007367,
+      "total": -0.019722,
+      "p_direct": 0.0001,
+      "p_indirect": 0.0001,
+      "p_total": 0.0001
+    },
+    {
+      "ilr_coord": "ilr_3",
+      "predictor": "share_migration",
+      "direct": 0.540409,
+      "indirect": 0.322239,
+      "total": 0.862648,
+      "p_direct": 0.025,
+      "p_indirect": 0.025,
+      "p_total": 0.025
+    },
+    {
+      "ilr_coord": "ilr_3",
+      "predictor": "share_municipal",
+      "direct": -0.908115,
+      "indirect": -0.541497,
+      "total": -1.449611,
+      "p_direct": 0.005,
+      "p_indirect": 0.005,
+      "p_total": 0.005
+    },
+    {
+      "ilr_coord": "ilr_3",
+      "predictor": "share_mid_flat",
+      "direct": 1.512177,
+      "indirect": 0.901691,
+      "total": 2.413868,
+      "p_direct": 0.0001,
+      "p_indirect": 0.0001,
+      "p_total": 0.0001
+    },
+    {
+      "ilr_coord": "ilr_4",
+      "predictor": "share_academic",
+      "direct": 0.810415,
+      "indirect": -0.213346,
+      "total": 0.597069,
+      "p_direct": 0.0001,
+      "p_indirect": 0.025,
+      "p_total": 0.0001
+    },
+    {
+      "ilr_coord": "ilr_4",
+      "predictor": "avg_dwelling_size",
+      "direct": -0.009078,
+      "indirect": 0.00239,
+      "total": -0.006688,
+      "p_direct": 0.0001,
+      "p_indirect": 0.025,
+      "p_total": 0.0001
+    },
+    {
+      "ilr_coord": "ilr_4",
+      "predictor": "share_migration",
+      "direct": 0.290595,
+      "indirect": -0.076501,
+      "total": 0.214095,
+      "p_direct": 0.0001,
+      "p_indirect": 0.025,
+      "p_total": 0.0001
+    },
+    {
+      "ilr_coord": "ilr_4",
+      "predictor": "share_municipal",
+      "direct": -0.216811,
+      "indirect": 0.057076,
+      "total": -0.159734,
+      "p_direct": 0.08,
+      "p_indirect": 0.105,
+      "p_total": 0.08
+    },
+    {
+      "ilr_coord": "ilr_4",
+      "predictor": "share_mid_flat",
+      "direct": 0.798127,
+      "indirect": -0.210111,
+      "total": 0.588016,
+      "p_direct": 0.0001,
+      "p_indirect": 0.025,
+      "p_total": 0.0001
+    }
+  ]
+}

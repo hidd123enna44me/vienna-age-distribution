@@ -1,0 +1,611 @@
+{
+  "specifications": [
+    {
+      "specification": "1. Extended 5-Var Open Panel FE (+ Mid-Flats)",
+      "N": 92,
+      "R2_CoDa_pct": 88.21,
+      "Adj_R2_CoDa_pct": 87.07,
+      "R2_U15_pct": 87.4,
+      "R2_15_29_pct": 84.4,
+      "R2_30_49_pct": 89.5,
+      "R2_50_64_pct": 78.1,
+      "R2_65p_pct": 94.0,
+      "MAE_50_64_pp": 0.39,
+      "notes": "Primary CC BY 4.0 open-data specification."
+    },
+    {
+      "specification": "2. Baseline 4-Var Open Panel FE",
+      "N": 92,
+      "R2_CoDa_pct": 74.84,
+      "Adj_R2_CoDa_pct": 72.74,
+      "R2_U15_pct": 86.9,
+      "R2_15_29_pct": 70.9,
+      "R2_30_49_pct": 71.4,
+      "R2_50_64_pct": 56.1,
+      "R2_65p_pct": 69.4,
+      "MAE_50_64_pp": 0.54,
+      "notes": "Original 4-predictor STATcube open-data core."
+    },
+    {
+      "specification": "3a. Population-Weighted WLS (5-Var Open Ext.)",
+      "N": 92,
+      "R2_CoDa_pct": 85.53,
+      "Adj_R2_CoDa_pct": 84.13,
+      "R2_U15_pct": 86.4,
+      "R2_15_29_pct": 82.8,
+      "R2_30_49_pct": 88.6,
+      "R2_50_64_pct": 73.8,
+      "R2_65p_pct": 92.7,
+      "MAE_50_64_pp": 0.41,
+      "notes": "Weighted by district population (age_total)."
+    },
+    {
+      "specification": "3b. Population-Weighted WLS (4-Var Open Base)",
+      "N": 92,
+      "R2_CoDa_pct": 72.21,
+      "Adj_R2_CoDa_pct": 69.89,
+      "R2_U15_pct": 84.1,
+      "R2_15_29_pct": 64.3,
+      "R2_30_49_pct": 62.6,
+      "R2_50_64_pct": 47.2,
+      "R2_65p_pct": 54.8,
+      "MAE_50_64_pp": 0.49,
+      "notes": "Baseline weighted by population."
+    },
+    {
+      "specification": "4a. LODO Cross-Validation (4-Var Open Base)",
+      "N": 92,
+      "R2_CoDa_pct": 45.87,
+      "Adj_R2_CoDa_pct": 45.87,
+      "R2_U15_pct": 79.8,
+      "R2_15_29_pct": 35.5,
+      "R2_30_49_pct": 34.9,
+      "R2_50_64_pct": -7.5,
+      "R2_65p_pct": 21.9,
+      "MAE_50_64_pp": 0.76,
+      "notes": "23-fold out-of-sample CV without Mid-Flats."
+    },
+    {
+      "specification": "4b. LODO Cross-Validation (5-Var Open Ext.)",
+      "N": 92,
+      "R2_CoDa_pct": 79.67,
+      "Adj_R2_CoDa_pct": 79.67,
+      "R2_U15_pct": 80.0,
+      "R2_15_29_pct": 75.0,
+      "R2_30_49_pct": 82.6,
+      "R2_50_64_pct": 43.0,
+      "R2_65p_pct": 88.5,
+      "MAE_50_64_pp": 0.59,
+      "notes": "23-fold out-of-sample CV with Mid-Flats."
+    },
+    {
+      "specification": "5. Drop District 1 (Innere Stadt Excluded)",
+      "N": 88,
+      "R2_CoDa_pct": 85.6,
+      "Adj_R2_CoDa_pct": 84.14,
+      "R2_U15_pct": 86.5,
+      "R2_15_29_pct": 83.2,
+      "R2_30_49_pct": 84.7,
+      "R2_50_64_pct": 71.3,
+      "R2_65p_pct": 89.9,
+      "MAE_50_64_pp": 0.35,
+      "notes": "Tests leverage stability excluding highest-Cook's-D core."
+    },
+    {
+      "specification": "6. Cross-Section (4-Yr District Means)",
+      "N": 23,
+      "R2_CoDa_pct": 88.6,
+      "Adj_R2_CoDa_pct": 85.25,
+      "R2_U15_pct": 87.8,
+      "R2_15_29_pct": 84.9,
+      "R2_30_49_pct": 89.9,
+      "R2_50_64_pct": 78.9,
+      "R2_65p_pct": 94.2,
+      "MAE_50_64_pp": 0.37,
+      "notes": "Between-district variation (N = 23)."
+    },
+    {
+      "specification": "7a. Dwelling Midpoint Perturbation (-5 m²)",
+      "N": 92,
+      "R2_CoDa_pct": 88.18,
+      "Adj_R2_CoDa_pct": 87.04,
+      "R2_U15_pct": 87.4,
+      "R2_15_29_pct": 84.3,
+      "R2_30_49_pct": 89.4,
+      "R2_50_64_pct": 78.0,
+      "R2_65p_pct": 94.0,
+      "MAE_50_64_pp": 0.39,
+      "notes": "Outer brackets shifted -5 m²."
+    },
+    {
+      "specification": "7b. Dwelling Midpoint Perturbation (+5 m²)",
+      "N": 92,
+      "R2_CoDa_pct": 88.24,
+      "Adj_R2_CoDa_pct": 87.1,
+      "R2_U15_pct": 87.4,
+      "R2_15_29_pct": 84.4,
+      "R2_30_49_pct": 89.5,
+      "R2_50_64_pct": 78.1,
+      "R2_65p_pct": 94.1,
+      "MAE_50_64_pp": 0.39,
+      "notes": "Outer brackets shifted +5 m²."
+    },
+    {
+      "specification": "8. Size-Cohort Swap (<60 m² + 60–110 m²)",
+      "N": 92,
+      "R2_CoDa_pct": 88.01,
+      "Adj_R2_CoDa_pct": 86.85,
+      "R2_U15_pct": 87.5,
+      "R2_15_29_pct": 84.1,
+      "R2_30_49_pct": 89.7,
+      "R2_50_64_pct": 77.7,
+      "R2_65p_pct": 93.7,
+      "MAE_50_64_pp": 0.39,
+      "notes": "Replaces mean m² with size strata."
+    },
+    {
+      "specification": "9. Construction Period (+1945–1980 Post-War)",
+      "N": 92,
+      "R2_CoDa_pct": 83.53,
+      "Adj_R2_CoDa_pct": 81.94,
+      "R2_U15_pct": 88.3,
+      "R2_15_29_pct": 82.7,
+      "R2_30_49_pct": 82.0,
+      "R2_50_64_pct": 60.2,
+      "R2_65p_pct": 82.5,
+      "MAE_50_64_pp": 0.55,
+      "notes": "Adds post-war building vintage to 4-var core."
+    },
+    {
+      "specification": "10. Parsimonious 2-Var (Pre-1919 + 130+ m²)",
+      "N": 92,
+      "R2_CoDa_pct": 85.16,
+      "Adj_R2_CoDa_pct": 84.3,
+      "R2_U15_pct": 89.8,
+      "R2_15_29_pct": 81.7,
+      "R2_30_49_pct": 82.7,
+      "R2_50_64_pct": 57.9,
+      "R2_65p_pct": 88.7,
+      "MAE_50_64_pp": 0.55,
+      "notes": "Minimal structural vintage + luxury flat benchmark."
+    },
+    {
+      "specification": "11. Cooperative Housing Alt. (+share_coop)",
+      "N": 92,
+      "R2_CoDa_pct": 84.96,
+      "Adj_R2_CoDa_pct": 83.51,
+      "R2_U15_pct": 87.5,
+      "R2_15_29_pct": 81.6,
+      "R2_30_49_pct": 84.6,
+      "R2_50_64_pct": 72.7,
+      "R2_65p_pct": 88.4,
+      "MAE_50_64_pp": 0.47,
+      "notes": "Adds limited-profit GBV cooperative share."
+    }
+  ],
+  "lodo_cohort_mae": [
+    {
+      "cohort": "Under 15",
+      "mae_5var_pp": 0.781,
+      "mae_6var_pp": 0.788,
+      "r2_5var_pct": 79.8,
+      "r2_6var_pct": 80.0
+    },
+    {
+      "cohort": "15-29",
+      "mae_5var_pp": 1.48,
+      "mae_6var_pp": 1.013,
+      "r2_5var_pct": 35.5,
+      "r2_6var_pct": 75.0
+    },
+    {
+      "cohort": "30-49",
+      "mae_5var_pp": 1.198,
+      "mae_6var_pp": 0.62,
+      "r2_5var_pct": 34.9,
+      "r2_6var_pct": 82.6
+    },
+    {
+      "cohort": "50-64",
+      "mae_5var_pp": 0.758,
+      "mae_6var_pp": 0.59,
+      "r2_5var_pct": -7.5,
+      "r2_6var_pct": 43.0
+    },
+    {
+      "cohort": "65+",
+      "mae_5var_pp": 1.867,
+      "mae_6var_pp": 0.813,
+      "r2_5var_pct": 21.9,
+      "r2_6var_pct": 88.5
+    }
+  ],
+  "worst_lodo_folds": [
+    {
+      "dist_num": 1,
+      "district_name": "1. Innere Stadt",
+      "mae6_pp": 1.093,
+      "max_err6_pp": 2.723,
+      "worst_cohort": "50-64",
+      "mae5_pp": 4.88
+    },
+    {
+      "dist_num": 2,
+      "district_name": "2. Leopoldstadt",
+      "mae6_pp": 1.124,
+      "max_err6_pp": 2.424,
+      "worst_cohort": "15-29",
+      "mae5_pp": 1.002
+    },
+    {
+      "dist_num": 3,
+      "district_name": "3. Landstraße",
+      "mae6_pp": 0.472,
+      "max_err6_pp": 1.068,
+      "worst_cohort": "30-49",
+      "mae5_pp": 0.481
+    },
+    {
+      "dist_num": 4,
+      "district_name": "4. Wieden",
+      "mae6_pp": 0.713,
+      "max_err6_pp": 1.798,
+      "worst_cohort": "15-29",
+      "mae5_pp": 0.914
+    },
+    {
+      "dist_num": 5,
+      "district_name": "5. Margareten",
+      "mae6_pp": 0.691,
+      "max_err6_pp": 1.342,
+      "worst_cohort": "Under 15",
+      "mae5_pp": 0.483
+    },
+    {
+      "dist_num": 6,
+      "district_name": "6. Mariahilf",
+      "mae6_pp": 0.754,
+      "max_err6_pp": 1.949,
+      "worst_cohort": "Under 15",
+      "mae5_pp": 0.985
+    },
+    {
+      "dist_num": 7,
+      "district_name": "7. Neubau",
+      "mae6_pp": 0.777,
+      "max_err6_pp": 1.666,
+      "worst_cohort": "15-29",
+      "mae5_pp": 0.909
+    },
+    {
+      "dist_num": 8,
+      "district_name": "8. Josefstadt",
+      "mae6_pp": 1.135,
+      "max_err6_pp": 2.653,
+      "worst_cohort": "15-29",
+      "mae5_pp": 1.408
+    },
+    {
+      "dist_num": 9,
+      "district_name": "9. Alsergrund",
+      "mae6_pp": 1.243,
+      "max_err6_pp": 3.489,
+      "worst_cohort": "15-29",
+      "mae5_pp": 1.536
+    },
+    {
+      "dist_num": 10,
+      "district_name": "10. Favoriten",
+      "mae6_pp": 1.292,
+      "max_err6_pp": 2.095,
+      "worst_cohort": "Under 15",
+      "mae5_pp": 1.054
+    },
+    {
+      "dist_num": 11,
+      "district_name": "11. Simmering",
+      "mae6_pp": 0.279,
+      "max_err6_pp": 0.776,
+      "worst_cohort": "65+",
+      "mae5_pp": 1.149
+    },
+    {
+      "dist_num": 12,
+      "district_name": "12. Meidling",
+      "mae6_pp": 0.352,
+      "max_err6_pp": 0.915,
+      "worst_cohort": "Under 15",
+      "mae5_pp": 0.341
+    },
+    {
+      "dist_num": 13,
+      "district_name": "13. Hietzing",
+      "mae6_pp": 0.534,
+      "max_err6_pp": 1.187,
+      "worst_cohort": "15-29",
+      "mae5_pp": 1.541
+    },
+    {
+      "dist_num": 14,
+      "district_name": "14. Penzing",
+      "mae6_pp": 0.587,
+      "max_err6_pp": 1.004,
+      "worst_cohort": "65+",
+      "mae5_pp": 1.402
+    },
+    {
+      "dist_num": 15,
+      "district_name": "15. Rudolfsheim-Fünfhaus",
+      "mae6_pp": 0.977,
+      "max_err6_pp": 1.583,
+      "worst_cohort": "30-49",
+      "mae5_pp": 0.572
+    },
+    {
+      "dist_num": 16,
+      "district_name": "16. Ottakring",
+      "mae6_pp": 0.353,
+      "max_err6_pp": 0.777,
+      "worst_cohort": "30-49",
+      "mae5_pp": 1.548
+    },
+    {
+      "dist_num": 17,
+      "district_name": "17. Hernals",
+      "mae6_pp": 0.499,
+      "max_err6_pp": 1.345,
+      "worst_cohort": "Under 15",
+      "mae5_pp": 1.073
+    },
+    {
+      "dist_num": 18,
+      "district_name": "18. Währing",
+      "mae6_pp": 0.937,
+      "max_err6_pp": 2.282,
+      "worst_cohort": "Under 15",
+      "mae5_pp": 0.95
+    },
+    {
+      "dist_num": 19,
+      "district_name": "19. Döbling",
+      "mae6_pp": 0.612,
+      "max_err6_pp": 1.015,
+      "worst_cohort": "65+",
+      "mae5_pp": 1.13
+    },
+    {
+      "dist_num": 20,
+      "district_name": "20. Brigittenau",
+      "mae6_pp": 0.69,
+      "max_err6_pp": 1.863,
+      "worst_cohort": "30-49",
+      "mae5_pp": 1.166
+    },
+    {
+      "dist_num": 21,
+      "district_name": "21. Floridsdorf",
+      "mae6_pp": 0.728,
+      "max_err6_pp": 1.56,
+      "worst_cohort": "15-29",
+      "mae5_pp": 1.064
+    },
+    {
+      "dist_num": 22,
+      "district_name": "22. Donaustadt",
+      "mae6_pp": 0.984,
+      "max_err6_pp": 2.376,
+      "worst_cohort": "65+",
+      "mae5_pp": 1.762
+    },
+    {
+      "dist_num": 23,
+      "district_name": "23. Liesing",
+      "mae6_pp": 0.769,
+      "max_err6_pp": 1.993,
+      "worst_cohort": "65+",
+      "mae5_pp": 0.631
+    }
+  ],
+  "coefficient_stability": [
+    {
+      "predictor": "share_academic",
+      "cohort": "Under 15",
+      "fe_panel": -1.028451,
+      "cs_n23": -1.024165,
+      "wls_panel": -0.941509,
+      "drop_d1": -1.123584
+    },
+    {
+      "predictor": "share_academic",
+      "cohort": "15-29",
+      "fe_panel": 1.442498,
+      "cs_n23": 1.448883,
+      "wls_panel": 1.335756,
+      "drop_d1": 1.368882
+    },
+    {
+      "predictor": "share_academic",
+      "cohort": "30-49",
+      "fe_panel": 0.568382,
+      "cs_n23": 0.571316,
+      "wls_panel": 0.553077,
+      "drop_d1": 0.592417
+    },
+    {
+      "predictor": "share_academic",
+      "cohort": "50-64",
+      "fe_panel": -0.618424,
+      "cs_n23": -0.623157,
+      "wls_panel": -0.572612,
+      "drop_d1": -0.415029
+    },
+    {
+      "predictor": "share_academic",
+      "cohort": "65+",
+      "fe_panel": -0.364005,
+      "cs_n23": -0.372877,
+      "wls_panel": -0.374711,
+      "drop_d1": -0.422686
+    },
+    {
+      "predictor": "avg_dwelling_size",
+      "cohort": "Under 15",
+      "fe_panel": 0.000224,
+      "cs_n23": 7.3e-05,
+      "wls_panel": 0.002441,
+      "drop_d1": 0.001847
+    },
+    {
+      "predictor": "avg_dwelling_size",
+      "cohort": "15-29",
+      "fe_panel": -0.008027,
+      "cs_n23": -0.007928,
+      "wls_panel": -0.008522,
+      "drop_d1": -0.006578
+    },
+    {
+      "predictor": "avg_dwelling_size",
+      "cohort": "30-49",
+      "fe_panel": -0.008381,
+      "cs_n23": -0.008349,
+      "wls_panel": -0.009007,
+      "drop_d1": -0.008798
+    },
+    {
+      "predictor": "avg_dwelling_size",
+      "cohort": "50-64",
+      "fe_panel": 0.004974,
+      "cs_n23": 0.005006,
+      "wls_panel": 0.003179,
+      "drop_d1": 0.001252
+    },
+    {
+      "predictor": "avg_dwelling_size",
+      "cohort": "65+",
+      "fe_panel": 0.011209,
+      "cs_n23": 0.011198,
+      "wls_panel": 0.011909,
+      "drop_d1": 0.012277
+    },
+    {
+      "predictor": "share_migration",
+      "cohort": "Under 15",
+      "fe_panel": -0.913324,
+      "cs_n23": -0.942741,
+      "wls_panel": -0.405915,
+      "drop_d1": -0.806782
+    },
+    {
+      "predictor": "share_migration",
+      "cohort": "15-29",
+      "fe_panel": 1.525295,
+      "cs_n23": 1.546439,
+      "wls_panel": 1.202047,
+      "drop_d1": 1.635555
+    },
+    {
+      "predictor": "share_migration",
+      "cohort": "30-49",
+      "fe_panel": 0.225106,
+      "cs_n23": 0.230687,
+      "wls_panel": 0.083432,
+      "drop_d1": 0.197278
+    },
+    {
+      "predictor": "share_migration",
+      "cohort": "50-64",
+      "fe_panel": -0.10673,
+      "cs_n23": -0.100531,
+      "wls_panel": -0.326905,
+      "drop_d1": -0.370837
+    },
+    {
+      "predictor": "share_migration",
+      "cohort": "65+",
+      "fe_panel": -0.730347,
+      "cs_n23": -0.733854,
+      "wls_panel": -0.552658,
+      "drop_d1": -0.655214
+    },
+    {
+      "predictor": "share_municipal",
+      "cohort": "Under 15",
+      "fe_panel": 0.757422,
+      "cs_n23": 0.775277,
+      "wls_panel": 0.445736,
+      "drop_d1": 0.686565
+    },
+    {
+      "predictor": "share_municipal",
+      "cohort": "15-29",
+      "fe_panel": -0.729415,
+      "cs_n23": -0.731149,
+      "wls_panel": -0.545697,
+      "drop_d1": -0.792144
+    },
+    {
+      "predictor": "share_municipal",
+      "cohort": "30-49",
+      "fe_panel": -0.484406,
+      "cs_n23": -0.482835,
+      "wls_panel": -0.480014,
+      "drop_d1": -0.466199
+    },
+    {
+      "predictor": "share_municipal",
+      "cohort": "50-64",
+      "fe_panel": -0.212685,
+      "cs_n23": -0.220231,
+      "wls_panel": -0.117987,
+      "drop_d1": -0.050818
+    },
+    {
+      "predictor": "share_municipal",
+      "cohort": "65+",
+      "fe_panel": 0.669085,
+      "cs_n23": 0.658938,
+      "wls_panel": 0.697963,
+      "drop_d1": 0.622596
+    },
+    {
+      "predictor": "share_mid_flat",
+      "cohort": "Under 15",
+      "fe_panel": 0.37155,
+      "cs_n23": 0.36608,
+      "wls_panel": 0.581958,
+      "drop_d1": 0.241803
+    },
+    {
+      "predictor": "share_mid_flat",
+      "cohort": "15-29",
+      "fe_panel": 1.194953,
+      "cs_n23": 1.200392,
+      "wls_panel": 1.107212,
+      "drop_d1": 1.096789
+    },
+    {
+      "predictor": "share_mid_flat",
+      "cohort": "30-49",
+      "fe_panel": 0.685461,
+      "cs_n23": 0.687481,
+      "wls_panel": 0.727612,
+      "drop_d1": 0.71807
+    },
+    {
+      "predictor": "share_mid_flat",
+      "cohort": "50-64",
+      "fe_panel": -0.541156,
+      "cs_n23": -0.543147,
+      "wls_panel": -0.473984,
+      "drop_d1": -0.26677
+    },
+    {
+      "predictor": "share_mid_flat",
+      "cohort": "65+",
+      "fe_panel": -1.710808,
+      "cs_n23": -1.710805,
+      "wls_panel": -1.942799,
+      "drop_d1": -1.789892
+    }
+  ]
+}

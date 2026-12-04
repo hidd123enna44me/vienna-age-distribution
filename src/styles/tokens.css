@@ -1,0 +1,50 @@
+:root {
+  /* Authoritative Warm Editorial Palette */
+  --bg-cream: #FAF7F2;
+  --surface-cream: #F3EEE5;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #EDE5DB;
+  --border-warm: #E2DBD0;
+  --border-strong: #C9BFAE;
+
+  --accent-terracotta: #B85038;
+  --accent-terracotta-soft: #F6EAE6;
+  --accent-ochre: #D9822B;
+  --accent-ochre-soft: #FBF1E4;
+  --accent-sage: #4A725D;
+  --accent-sage-soft: #EBF1EE;
+  --accent-slate: #5C768D;
+  --accent-slate-soft: #EDF1F5;
+  --accent-espresso: #4A352F;
+
+  --ink-charcoal: #24211E;
+  --ink-secondary: #433D37;
+  --ink-muted: #6E665D;
+
+  /* Typography — Clean Sans-Serif Workbench */
+  --font-serif: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Modular Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: clamp(1.35rem, 2vw, 1.75rem);
+
+  /* Full-Width Fluid Layout */
+  --max-width: 100%;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+}

@@ -25,27 +25,6 @@ npm run preview    # preview built bundle locally
 
 ---
 
-## Publishing to GitHub Pages
-
-Push **only this `webapp-public/` folder** as the root of your public GitHub repository:
-
-```bash
-cd webapp-public
-git init
-git add .
-git commit -m "Initial public CC BY 4.0 workbench release"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-git push -u origin main
-```
-
-Then in your GitHub repository:
-1. Open **Settings → Pages**.
-2. Set **Source** to **GitHub Actions**.
-3. The included workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) automatically builds and publishes the app to `https://<your-username>.github.io/<your-repo-name>/`.
-
----
-
 ## Data Attribution & Licensing
 
 - **Population, Housing, Education, Migration, Ownership, Vintage & Tenure Tables:** `Datenquelle: Statistik Austria — data.statistik.gv.at / STATcube` (**CC BY 4.0**)

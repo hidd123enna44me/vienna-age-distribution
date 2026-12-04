@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Vienna Open-Data Workbench (CC BY 4.0 Public Edition) — E2E & Compliance', () => {
-  test('Full zero-rent open-data walkthrough, CC BY 4.0 attributions, 11 loaded PNGs & zero errors', async ({
+  test('Full zero-rent open-data walkthrough, CC BY 4.0 attributions, 9 loaded PNGs & zero errors', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -62,7 +62,7 @@ test.describe('Vienna Open-Data Workbench (CC BY 4.0 Public Edition) — E2E & C
 
     await page.getByTestId('nav-tab-figures').click();
     const imgs = page.getByTestId('methodology-figures-gallery').locator('img');
-    expect(await imgs.count()).toBe(11);
+    expect(await imgs.count()).toBe(9);
     const broken = await imgs.evaluateAll((els) =>
       els.filter((im) => !(im as HTMLImageElement).complete || (im as HTMLImageElement).naturalWidth === 0).length,
     );

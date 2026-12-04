@@ -60,22 +60,10 @@ const CURATED_FIGURES: CuratedFigure[] = [
       'Choropleth and LISA map showing concentration of 60–110 m² flats in outer/post-war belts vs. inner core.',
   },
   {
-    filename: 'figure_deck_spatial_network.png',
-    category: 'Spatial Econometrics',
-    title: 'Spatial Contiguity Network & Baseline Autocorrelation Diagnostics',
-    caption: 'Queen contiguity centroid network paired with baseline Moran’s I diagnostics (EPSG:31256).',
-  },
-  {
     filename: 'figure3_key_mechanisms_scatters.png',
     category: 'Baseline Mechanisms',
     title: 'Key Socio-Spatial Mechanisms Driving Age Segregation',
     caption: 'Four-panel scatter plots highlighting academic attainment, dwelling size, municipal housing, and migration.',
-  },
-  {
-    filename: 'figure5_demographic_typology_ternary.png',
-    category: 'Baseline Mechanisms',
-    title: 'Demographic Typology & Compositional Simplex (CLR Biplot & S³ Ternary)',
-    caption: 'CLR compositional biplot paired with an S³ ternary diagram.',
   },
   {
     filename: 'ols_unfit_example.png',

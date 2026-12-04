@@ -55,7 +55,7 @@ This public edition uses **100% open data** under **CC BY 4.0** (private-use mar
   `Datenquelle: Statistik Austria — data.statistik.gv.at / STATcube` (**CC BY 4.0**)
 - **District Boundaries & Centroids:**  
   `Datenquelle: Stadt Wien — data.wien.gv.at` (**CC BY 4.0**)
-- **Source Code:** MIT License ([`LICENSE`](./LICENSE)) — see [`DATA_LICENSES.md`](./DATA_LICENSES.md) for full attribution details.
+- **Source Code:** CC BY-NC 4.0 (Non-Commercial — [`LICENSE`](./LICENSE)) — see [`DATA_LICENSES.md`](./DATA_LICENSES.md) for full attribution details.
 
 ---
 

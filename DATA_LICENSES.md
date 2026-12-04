@@ -30,4 +30,4 @@ This **public publication edition (`webapp-public/`)** contains **only** openly 
 
 ## 3. Software Code License
 
-All application source code, statistical helpers, and build scripts in `webapp-public/` are licensed under the **MIT License** (see [`LICENSE`](./LICENSE)).
+All application source code, statistical helpers, and build scripts in `webapp-public/` are licensed under **CC BY-NC 4.0 (Attribution-NonCommercial 4.0 International)** (see [`LICENSE`](./LICENSE)) — commercial use is prohibited without prior written permission.

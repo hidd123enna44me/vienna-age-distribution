@@ -131,7 +131,8 @@ export function DataSourcesPage() {
               CC BY 4.0
             </a>
             . Required citations: <strong>Datenquelle: Statistik Austria — data.statistik.gv.at / STATcube</strong> and{' '}
-            <strong>Datenquelle: Stadt Wien — data.wien.gv.at</strong>. Application source code is licensed under MIT.
+            <strong>Datenquelle: Stadt Wien — data.wien.gv.at</strong>. Application source code is
+            licensed under CC BY-NC 4.0 (non-commercial use only).
           </InfoNote>
         </div>
 

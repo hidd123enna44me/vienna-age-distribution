@@ -231,7 +231,7 @@ export function App() {
           <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
             CC BY 4.0
           </a>{' '}
-          (Data) · MIT License (Code)
+          (Data) · CC BY-NC 4.0 (Code, Non-Commercial)
         </span>
       </footer>
     </div>

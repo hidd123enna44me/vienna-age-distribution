@@ -241,6 +241,11 @@
   margin-inline: auto;
 }
 
+.wb-hero-split .m3-chart-svg-wrap,
+.wb-hero-split .m3-chart-svg {
+  max-width: 100%;
+}
+
 .m3-chart-legend {
   display: flex;
   flex-wrap: wrap;

@@ -22,9 +22,9 @@ export function RobustnessChart({
   baselineLabel = 'Baseline Reference',
 }: RobustnessChartProps) {
   if (view === 'specs') {
-    const width = 720;
-    const rowH = 30;
-    const margin = { top: 26, right: 102, bottom: 42, left: 252 };
+    const width = 960;
+    const rowH = 34;
+    const margin = { top: 26, right: 128, bottom: 44, left: 325 };
     const height = margin.top + margin.bottom + specifications.length * rowH;
     const plotW = width - margin.left - margin.right;
 
@@ -75,7 +75,7 @@ export function RobustnessChart({
                     x={px}
                     y={height - margin.bottom + 17}
                     textAnchor="middle"
-                    fontSize={10}
+                    fontSize={10.5}
                     fontWeight={isZero ? 700 : 400}
                     fill={isZero ? '#24211E' : '#6E665D'}
                   >
@@ -126,15 +126,15 @@ export function RobustnessChart({
                   )}
 
                   <text
-                    x={margin.left - 10}
-                    y={cy + 3.5}
+                    x={margin.left - 12}
+                    y={cy + 4}
                     textAnchor="end"
-                    fontSize={10.5}
+                    fontSize={11.5}
                     fontWeight={isPrimary || isCustom ? 700 : 500}
                     fill={labelColor}
                   >
-                    {spec.specification.length > 42
-                      ? `${spec.specification.slice(0, 40)}…`
+                    {spec.specification.length > 56
+                      ? `${spec.specification.slice(0, 54)}…`
                       : spec.specification}
                   </text>
 
@@ -181,9 +181,9 @@ export function RobustnessChart({
                   />
 
                   <text
-                    x={Math.max(xOverall, x5064) + 7}
-                    y={cy + 3.5}
-                    fontSize={9.5}
+                    x={Math.max(xOverall, x5064) + 8}
+                    y={cy + 4}
+                    fontSize={10.5}
                     fontWeight={600}
                     fill="#24211E"
                     className="tabular-nums"
@@ -207,18 +207,18 @@ export function RobustnessChart({
                       }}
                     >
                       <circle
-                        cx={width - 14}
+                        cx={width - 16}
                         cy={cy}
-                        r={8}
+                        r={9}
                         fill="#EFE7DA"
                         stroke="#D8CEC0"
                         strokeWidth={0.8}
                       />
                       <text
-                        x={width - 14}
-                        y={cy + 3.5}
+                        x={width - 16}
+                        y={cy + 4}
                         textAnchor="middle"
-                        fontSize={10.5}
+                        fontSize={11.5}
                         fontWeight={700}
                         fill="#6E665D"
                       >
@@ -234,7 +234,7 @@ export function RobustnessChart({
               x={margin.left + plotW / 2}
               y={height - 6}
               textAnchor="middle"
-              fontSize={11}
+              fontSize={11.5}
               fontWeight={600}
               fill="#433D37"
             >
@@ -266,13 +266,13 @@ export function RobustnessChart({
   }
 
   // LODO per-cohort R2 (signed negative domain) or LODO MAE
-  const width = 640;
-  const height = 270;
-  const margin = { top: 22, right: 64, bottom: 42, left: 108 };
+  const width = 920;
+  const height = 310;
+  const margin = { top: 24, right: 88, bottom: 44, left: 118 };
   const plotW = width - margin.left - margin.right;
   const plotH = height - margin.top - margin.bottom;
   const rowStep = plotH / Math.max(lodoCohortMae.length, 1);
-  const barH = 13;
+  const barH = 15;
 
   if (view === 'lodo_r2') {
     const minVal = Math.min(

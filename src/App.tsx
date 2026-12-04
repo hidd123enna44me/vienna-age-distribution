@@ -167,6 +167,8 @@ export function App() {
             <div className="wb-main">
               <RobustnessSection
                 data={data}
+                selectedVars={selectedVars}
+                onChangeVars={setSelectedVars}
                 selectedDistrict={selectedDistrict}
                 onSelectDistrict={setSelectedDistrict}
               />

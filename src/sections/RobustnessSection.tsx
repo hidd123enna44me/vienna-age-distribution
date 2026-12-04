@@ -1,10 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { ProjectData } from '../hooks/useProjectData';
 import type {
-  CoefStabilityRow,
+  ExplorerVariableMeta,
   LodoCohortMaeRow,
-  Predictor6Key,
-  RobustnessSpecRow,
   WorstLodoFoldRow,
 } from '../types/data';
 import {
@@ -13,6 +11,13 @@ import {
   formatPP,
   formatPctValue,
 } from '../utils/formatters';
+import {
+  CUSTOM_ESTIMATOR_LABELS,
+  computeDynamicRobustnessSuite,
+  type CustomComparisonEntry,
+  type CustomSpecEstimator,
+  type DynamicRobustnessRow,
+} from '../utils/liveRobustness';
 import {
   RobustnessChart,
   type RobustnessChartView,
@@ -29,54 +34,150 @@ import './models.css';
 
 export interface RobustnessSectionProps {
   data: ProjectData;
+  selectedVars: string[];
+  onChangeVars: (next: string[]) => void;
   selectedDistrict?: number;
   onSelectDistrict?: (distNum: number) => void;
 }
 
-const STABILITY_PREDICTORS: Array<{ value: 'all' | Predictor6Key; label: string }> = [
-  { value: 'all', label: 'All 5 Open Predictors (25 rows)' },
-  { value: 'share_mid_flat', label: 'Mid-Sized Dwellings (60–110 m²)' },
-  { value: 'share_academic', label: 'Academic Attainment Share' },
-  { value: 'avg_dwelling_size', label: 'Avg. Dwelling Size (m²)' },
-  { value: 'share_migration', label: 'Migration Background Share' },
-  { value: 'share_municipal', label: 'Municipal Housing Share' },
+const OPEN_BASELINE_VARS = [
+  'share_academic',
+  'avg_dwelling_size',
+  'share_migration',
+  'share_municipal',
 ];
 
-const PREDICTOR_SHORT: Record<Predictor6Key, string> = {
-  share_academic: 'Academic Share',
-  avg_dwelling_size: 'Dwelling Size (m²)',
-  share_migration: 'Migration Share',
-  share_municipal: 'Municipal Housing',
-  share_mid_flat: 'Mid-Flats (60–110 m²)',
+const QUICK_PRESETS: Array<{ id: string; label: string; vars: string[] }> = [
+  {
+    id: 'ext_5var',
+    label: '5-Var (+Mid-Flats)',
+    vars: ['share_academic', 'avg_dwelling_size', 'share_migration', 'share_municipal', 'share_mid_flat'],
+  },
+  {
+    id: 'base_4var',
+    label: '4-Var Core',
+    vars: OPEN_BASELINE_VARS,
+  },
+  {
+    id: 'min_2var',
+    label: '2-Var (Pre-1919 + 130+ m²)',
+    vars: ['cp_pre1919', 'dw_130p'],
+  },
+  {
+    id: 'postwar',
+    label: '+ Post-War (1945–1980)',
+    vars: ['share_academic', 'avg_dwelling_size', 'share_migration', 'share_municipal', 'cp_postwar_45_80'],
+  },
+];
+
+const DEFAULT_VAR_BY_GROUP: Record<string, string> = {
+  dwelling_size: 'avg_dwelling_size',
+  education: 'share_academic',
+  migration: 'share_migration',
+  ownership: 'share_municipal',
+  construction_period: 'cp_postwar_45_80',
+  tenure: 'ten_owner_total',
+  morphology: 'log_pop_density',
 };
 
 export function RobustnessSection({
   data,
+  selectedVars,
+  onChangeVars,
   selectedDistrict,
   onSelectDistrict,
 }: RobustnessSectionProps) {
   const [chartView, setChartView] = useState<RobustnessChartView>('specs');
-  const [stabilityPredictor, setStabilityPredictor] = useState<'all' | Predictor6Key>(
-    'all',
+  const [hiddenRowIds, setHiddenRowIds] = useState<string[]>([]);
+  const [customEntries, setCustomEntries] = useState<CustomComparisonEntry[]>([
+    {
+      id: 'custom_seed_base_lodo',
+      label: '4-Var Core (No Mid-Flats) [LODO-CV]',
+      estimator: 'lodo_cv',
+      predictorKeys: OPEN_BASELINE_VARS,
+    },
+  ]);
+  const [customLabel, setCustomLabel] = useState<string>('');
+  const [customEstimator, setCustomEstimator] = useState<CustomSpecEstimator>('panel_fe');
+
+  const varMetaMap = useMemo(() => {
+    const map: Record<string, ExplorerVariableMeta> = {};
+    for (const g of data.explorer.groups) {
+      for (const v of g.variables) map[v.key] = v;
+    }
+    return map;
+  }, [data.explorer.groups]);
+
+  const suite = useMemo(
+    () =>
+      computeDynamicRobustnessSuite(
+        data.explorer,
+        selectedVars,
+        OPEN_BASELINE_VARS,
+        varMetaMap,
+        customEntries,
+      ),
+    [data.explorer, selectedVars, varMetaMap, customEntries],
   );
 
-  const lodo5 = data.robustness.specifications.find((s) =>
-    s.specification.startsWith('4a.'),
-  );
-  const lodo6 = data.robustness.specifications.find((s) =>
-    s.specification.startsWith('4b.'),
-  );
-  const wlsPanel = data.robustness.specifications.find((s) =>
-    s.specification.startsWith('3a.'),
-  );
-  const dropD1 = data.robustness.specifications.find((s) =>
-    s.specification.startsWith('5.'),
-  );
-  const midpointPerturb = data.robustness.specifications.find((s) =>
-    s.specification.startsWith('7a.'),
+  const visibleRows = useMemo(
+    () => suite.rows.filter((r) => !hiddenRowIds.includes(r.id)),
+    [suite.rows, hiddenRowIds],
   );
 
-  const specColumns: DataTableColumn<RobustnessSpecRow>[] = useMemo(
+  const toggleFamily = (groupId: string, groupVars: ExplorerVariableMeta[]) => {
+    const groupKeys = new Set(groupVars.map((v) => v.key));
+    const activeInGroup = selectedVars.filter((k) => groupKeys.has(k));
+    if (activeInGroup.length > 0) {
+      const remaining = selectedVars.filter((k) => !groupKeys.has(k));
+      if (remaining.length === 0) return;
+      onChangeVars(remaining);
+    } else {
+      const defaultKey = DEFAULT_VAR_BY_GROUP[groupId] ?? groupVars[0]?.key;
+      if (defaultKey) onChangeVars([...selectedVars, defaultKey]);
+    }
+  };
+
+  const toggleVar = (key: string) => {
+    if (selectedVars.includes(key)) {
+      if (selectedVars.length <= 1) return;
+      onChangeVars(selectedVars.filter((k) => k !== key));
+    } else {
+      onChangeVars([...selectedVars, key]);
+    }
+  };
+
+  const handleAddCustomComparison = () => {
+    const cleanName =
+      customLabel.trim() ||
+      `${selectedVars.length}-Var (${selectedVars
+        .slice(0, 2)
+        .map((k) => varMetaMap[k]?.shortLabel ?? k)
+        .join(' + ')}${selectedVars.length > 2 ? '…' : ''}) [${CUSTOM_ESTIMATOR_LABELS[customEstimator]}]`;
+    const newEntry: CustomComparisonEntry = {
+      id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      label: cleanName,
+      estimator: customEstimator,
+      predictorKeys: [...selectedVars],
+    };
+    setCustomEntries((prev) => [...prev, newEntry]);
+    setCustomLabel('');
+  };
+
+  const handleDeleteRow = (id: string) => {
+    if (visibleRows.length <= 1) return;
+    if (customEntries.some((c) => c.id === id)) {
+      setCustomEntries((prev) => prev.filter((c) => c.id !== id));
+    } else {
+      setHiddenRowIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    }
+  };
+
+  const handleRestoreDefaults = () => {
+    setHiddenRowIds([]);
+  };
+
+  const specColumns: DataTableColumn<DynamicRobustnessRow>[] = useMemo(
     () => [
       {
         key: 'specification',
@@ -85,9 +186,12 @@ export function RobustnessSection({
         render: (r) => (
           <strong
             style={{
-              color: r.specification.startsWith('1. Extended')
-                ? 'var(--accent-terracotta)'
-                : undefined,
+              color:
+                r.id === 'primary_fe'
+                  ? 'var(--accent-terracotta)'
+                  : r.isCustom
+                    ? '#8B5A2B'
+                    : undefined,
             }}
           >
             {r.specification}
@@ -200,8 +304,28 @@ export function RobustnessSection({
         header: 'Notes',
         render: (r) => r.notes,
       },
+      {
+        key: 'id',
+        header: '',
+        align: 'right',
+        render: (r) =>
+          visibleRows.length > 1 ? (
+            <button
+              type="button"
+              className="m3-btn-ghost"
+              style={{ padding: '0.15rem 0.45rem', fontSize: '0.75rem' }}
+              title={`Remove ${r.specification}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleDeleteRow(r.id);
+              }}
+            >
+              ×
+            </button>
+          ) : null,
+      },
     ],
-    [],
+    [visibleRows.length, customEntries],
   );
 
   const lodoCohortColumns: DataTableColumn<LodoCohortMaeRow>[] = useMemo(
@@ -214,7 +338,7 @@ export function RobustnessSection({
       },
       {
         key: 'mae_5var_pp',
-        header: '5-Var MAE',
+        header: 'Baseline MAE',
         align: 'right',
         numeric: true,
         sortValue: (r) => r.mae_5var_pp,
@@ -222,7 +346,7 @@ export function RobustnessSection({
       },
       {
         key: 'mae_6var_pp',
-        header: '6-Var MAE',
+        header: 'Active MAE',
         align: 'right',
         numeric: true,
         sortValue: (r) => r.mae_6var_pp,
@@ -230,7 +354,7 @@ export function RobustnessSection({
       },
       {
         key: 'r2_5var_pct',
-        header: '5-Var LODO R²',
+        header: 'Base LODO R²',
         align: 'right',
         numeric: true,
         sortValue: (r) => r.r2_5var_pct,
@@ -247,12 +371,16 @@ export function RobustnessSection({
       },
       {
         key: 'r2_6var_pct',
-        header: '6-Var LODO R²',
+        header: 'Active LODO R²',
         align: 'right',
         numeric: true,
         sortValue: (r) => r.r2_6var_pct,
         render: (r) => (
-          <strong style={{ color: 'var(--accent-sage)' }}>
+          <strong
+            style={{
+              color: r.r2_6var_pct < 0 ? 'var(--accent-terracotta)' : 'var(--accent-sage)',
+            }}
+          >
             {formatPctValue(r.r2_6var_pct, 1)}
           </strong>
         ),
@@ -271,7 +399,7 @@ export function RobustnessSection({
       },
       {
         key: 'mae6_pp',
-        header: '6-Var MAE',
+        header: 'Active MAE',
         align: 'right',
         numeric: true,
         sortValue: (r) => r.mae6_pp,
@@ -279,7 +407,7 @@ export function RobustnessSection({
       },
       {
         key: 'mae5_pp',
-        header: '5-Var MAE',
+        header: 'Baseline MAE',
         align: 'right',
         numeric: true,
         sortValue: (r) => r.mae5_pp,
@@ -287,7 +415,7 @@ export function RobustnessSection({
       },
       {
         key: 'max_err6_pp',
-        header: '6-Var Max Err',
+        header: 'Active Max Err',
         align: 'right',
         numeric: true,
         sortValue: (r) => r.max_err6_pp,
@@ -303,145 +431,241 @@ export function RobustnessSection({
     [],
   );
 
-  const filteredStabilityRows = useMemo<CoefStabilityRow[]>(() => {
-    if (stabilityPredictor === 'all') {
-      return data.robustness.coefficient_stability;
-    }
-    return data.robustness.coefficient_stability.filter(
-      (r) => r.predictor === stabilityPredictor,
-    );
-  }, [data.robustness.coefficient_stability, stabilityPredictor]);
-
-  const stabilityColumns: DataTableColumn<CoefStabilityRow>[] = useMemo(
-    () => [
-      {
-        key: 'predictor',
-        header: 'Predictor',
-        sortValue: (r) => r.predictor,
-        render: (r) => PREDICTOR_SHORT[r.predictor] ?? r.predictor,
-      },
-      {
-        key: 'cohort',
-        header: 'CLR Cohort',
-        sortValue: (r) => r.cohort,
-        render: (r) => <strong>{r.cohort}</strong>,
-      },
-      {
-        key: 'fe_panel',
-        header: 'Panel FE (N=92)',
-        align: 'right',
-        numeric: true,
-        sortValue: (r) => r.fe_panel,
-        render: (r) => (r.fe_panel >= 0 ? `+${r.fe_panel.toFixed(4)}` : r.fe_panel.toFixed(4)),
-      },
-      {
-        key: 'cs_n23',
-        header: 'Cross-Sec (N=23)',
-        align: 'right',
-        numeric: true,
-        sortValue: (r) => r.cs_n23,
-        render: (r) => (r.cs_n23 >= 0 ? `+${r.cs_n23.toFixed(4)}` : r.cs_n23.toFixed(4)),
-      },
-      {
-        key: 'wls_panel',
-        header: 'Pop WLS (N=92)',
-        align: 'right',
-        numeric: true,
-        sortValue: (r) => r.wls_panel,
-        render: (r) =>
-          r.wls_panel >= 0 ? `+${r.wls_panel.toFixed(4)}` : r.wls_panel.toFixed(4),
-      },
-      {
-        key: 'drop_d1',
-        header: 'Drop D1 (N=88)',
-        align: 'right',
-        numeric: true,
-        sortValue: (r) => r.drop_d1,
-        render: (r) => (r.drop_d1 >= 0 ? `+${r.drop_d1.toFixed(4)}` : r.drop_d1.toFixed(4)),
-      },
-    ],
-    [],
-  );
+  const lodoDelta = suite.lodoR2Pct - suite.baselineLodoR2Pct;
 
   return (
     <EditorialSection
       id="robustness"
-      eyebrow="Section 03 · 5-Part Sensitivity & Out-of-Sample Validation"
-      title="Robustness Suite & Parameter Stability"
-      subtitle="14 econometric checks spanning population-weighted WLS, 23-fold Leave-One-District-Out CV, outlier exclusion (District 1), single-year cross-sections, cooperative housing, and ±5 m² bracket perturbations."
+      eyebrow="Section 03 · Structural Sensitivity, Temporal Stability & Custom Comparisons"
+      title="Interactive Robustness Suite & Cross-Validation"
+      subtitle="Pure econometric robustness checks (FE vs. Pooled OLS, Pop-WLS, 23-Fold LODO-CV, Drop District 1 & Top-3 Leverage, and 2021–2024 Single-Year Slices) evaluated live on your selected variables, plus pin/delete variable-set comparisons."
     >
       <div className="m3-stack">
         {/* KPI Summary */}
         <div className="grid-kpi">
           <StatCallout
-            label="23-Fold LODO-CV CoDa R²"
-            value={formatPctValue(lodo6?.R2_CoDa_pct ?? 74.31, 2)}
-            detail={`Up from ${formatPctValue(lodo5?.R2_CoDa_pct ?? 20.81, 2)} in 5-Var baseline`}
-            badge="+53.50 pp"
-            accent="sage"
-          />
-          <StatCallout
-            label="Pop-Weighted WLS (FE)"
-            value={formatPctValue(wlsPanel?.R2_CoDa_pct ?? 85.9, 2)}
-            detail={`50–64 R² ${formatPctValue(wlsPanel?.R2_50_64_pct ?? 79.3, 1)} · MAE ${formatPP(wlsPanel?.MAE_50_64_pp ?? 0.31, 2)}`}
-            badge="N = 92"
+            label="Active Panel FE CoDa R²"
+            value={formatPctValue(suite.primaryR2Pct, 2)}
+            detail={`${selectedVars.length} active predictors · N = 92 (2021–2024 FE)`}
+            badge="Primary FE"
             accent="terracotta"
           />
           <StatCallout
+            label="23-Fold LODO-CV CoDa R²"
+            value={formatPctValue(suite.lodoR2Pct, 2)}
+            detail={`vs. 4-Var Core ${formatPctValue(suite.baselineLodoR2Pct, 2)}`}
+            badge={`${lodoDelta >= 0 ? '+' : ''}${lodoDelta.toFixed(2)} pp`}
+            accent={lodoDelta >= 0 ? 'sage' : 'terracotta'}
+          />
+          <StatCallout
             label="Drop District 1 (Innere Stadt)"
-            value={formatPctValue(dropD1?.R2_CoDa_pct ?? 85.81, 2)}
-            detail={`N = 88 · Cook's D = 1.0909 sensitivity check`}
-            badge="Outlier Check"
+            value={formatPctValue(suite.dropD1R2Pct, 2)}
+            detail={`Top-3 Cook's D: ${suite.top3LeverageLabels.join(', ')}`}
+            badge="N = 88"
             accent="ochre"
           />
           <StatCallout
-            label="Midpoint Perturbation (±5 m²)"
-            value={formatPctValue(midpointPerturb?.R2_CoDa_pct ?? 88.35, 2)}
-            detail={`vs. Primary 88.34% (+0.01 pp invariant)`}
-            badge="Measurement"
+            label="Single-Year Stability (2021–2024)"
+            value={`${suite.yearRangeMinPct.toFixed(1)}–${suite.yearRangeMaxPct.toFixed(1)}%`}
+            detail={`Pop-WLS R² = ${formatPctValue(suite.wlsR2Pct, 2)}`}
+            badge="4 Annual Slices"
             accent="slate"
           />
         </div>
 
-        {/* Interactive Chart */}
-        <div className="m3-chart-card">
-          <div className="m3-chart-header">
-            <div>
-              <h3 className="m3-chart-title">
-                Explanatory Power &amp; Out-of-Sample Generalization Across Specifications
-              </h3>
-              <p className="m3-chart-subtitle">
-                Negative 5-Var LODO-CV R² values (−2.0%, −44.0%, −21.5%) are plotted on a signed
-                axis without clipping to zero, proving how essential mid-sized flats are for
-                out-of-sample prediction.
-              </p>
+        {/* Interactive Split: 2/3 Dumbbell Chart + 1/3 Variable & Comparison Builder */}
+        <div className="wb-hero-split">
+          <div className="m3-chart-card">
+            <div className="m3-chart-header">
+              <div>
+                <h3 className="m3-chart-title">
+                  Explanatory Power &amp; Out-of-Sample Generalization Across Tests
+                </h3>
+                <p className="m3-chart-subtitle">
+                  Evaluates the {selectedVars.length} active variables across 11 pure econometric
+                  &amp; single-year checks plus {customEntries.length} custom comparison{' '}
+                  {customEntries.length === 1 ? 'row' : 'rows'}. Click × on any row to remove it.
+                </p>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                {hiddenRowIds.length > 0 && (
+                  <button
+                    type="button"
+                    className="wb-preset-btn"
+                    onClick={handleRestoreDefaults}
+                    data-testid="robustness-restore-btn"
+                  >
+                    Restore {hiddenRowIds.length} Hidden Test{hiddenRowIds.length > 1 ? 's' : ''}
+                  </button>
+                )}
+                <SegmentedControl<RobustnessChartView>
+                  label="Select robustness visualization"
+                  options={[
+                    { value: 'specs', label: `Dumbbell (${visibleRows.length})` },
+                    { value: 'lodo_r2', label: 'LODO Cohort R²' },
+                    { value: 'lodo_mae', label: 'LODO Cohort MAE' },
+                  ]}
+                  value={chartView}
+                  onChange={setChartView}
+                  testId="robustness-chart-view"
+                />
+              </div>
             </div>
-            <SegmentedControl<RobustnessChartView>
-              label="Select robustness visualization"
-              options={[
-                { value: 'specs', label: 'All 14 Specifications' },
-                { value: 'lodo_r2', label: 'LODO Cohort R² (Signed)' },
-                { value: 'lodo_mae', label: 'LODO Cohort MAE (pp)' },
-              ]}
-              value={chartView}
-              onChange={setChartView}
-              testId="robustness-chart-view"
+
+            <RobustnessChart
+              specifications={visibleRows}
+              lodoCohortMae={suite.lodoCohortMae}
+              view={chartView}
+              onDeleteRow={handleDeleteRow}
+              activeLabel={`${selectedVars.length}-Var Active`}
+              baselineLabel="4-Var Core"
             />
           </div>
 
-          <RobustnessChart
-            specifications={data.robustness.specifications}
-            lodoCohortMae={data.robustness.lodo_cohort_mae}
-            view={chartView}
-          />
+          {/* Right 1/3 Panel: Variable Selector + Pin Variable Set to Dumbbell */}
+          <aside className="wb-selector-panel" data-testid="robustness-selector-panel">
+            <div style={{ borderBottom: '1px solid var(--border-warm)', paddingBottom: '0.5rem' }}>
+              <h2 style={{ fontSize: '1.05rem' }}>
+                Test Variables ({selectedVars.length} active)
+              </h2>
+              <p style={{ margin: '0.15rem 0 0', fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                Select variables to re-run all 11 econometric &amp; single-year robustness checks,
+                or pin custom variable sets below to compare side-by-side.
+              </p>
+            </div>
+
+            <div className="wb-var-pills">
+              {QUICK_PRESETS.map((p) => {
+                const isActive =
+                  selectedVars.length === p.vars.length &&
+                  p.vars.every((k) => selectedVars.includes(k));
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={`wb-preset-btn${isActive ? ' is-active' : ''}`}
+                    onClick={() => onChangeVars(p.vars)}
+                  >
+                    {p.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="wb-selector-list">
+              {data.explorer.groups.map((grp) => {
+                const activeInGroup = grp.variables.filter((v) => selectedVars.includes(v.key));
+                const isFamilyOn = activeInGroup.length > 0;
+                return (
+                  <div
+                    key={grp.id}
+                    className={`wb-family-item${isFamilyOn ? ' is-active' : ''}`}
+                  >
+                    <button
+                      type="button"
+                      className="wb-family-toggle"
+                      aria-pressed={isFamilyOn}
+                      onClick={() => toggleFamily(grp.id, grp.variables)}
+                    >
+                      <span className="wb-family-left">
+                        <span className="wb-family-check" aria-hidden="true">
+                          {isFamilyOn ? '✓' : ''}
+                        </span>
+                        <span className="wb-family-name">{grp.label}</span>
+                      </span>
+                      <span className="wb-family-meta tabular-nums">
+                        {isFamilyOn
+                          ? `${activeInGroup.length}/${grp.variables.length} on`
+                          : `${grp.variables.length} opts`}
+                      </span>
+                    </button>
+
+                    {isFamilyOn && grp.variables.length > 1 && (
+                      <div className="wb-family-subpills">
+                        {grp.variables.map((v) => {
+                          const isSel = selectedVars.includes(v.key);
+                          return (
+                            <button
+                              key={v.key}
+                              type="button"
+                              aria-pressed={isSel}
+                              title={v.description}
+                              className={`wb-var-pill${isSel ? ' is-selected' : ''}`}
+                              onClick={() => toggleVar(v.key)}
+                            >
+                              {isSel ? '✓ ' : '+ '}
+                              {v.shortLabel}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Pin Custom Variable-Set Comparison Builder */}
+            <div
+              style={{
+                borderTop: '1px solid var(--border-warm)',
+                paddingTop: '0.65rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.45rem',
+              }}
+            >
+              <strong style={{ fontSize: '0.84rem' }}>
+                Pin Current Variable Set as Comparison Row
+              </strong>
+              <input
+                type="text"
+                placeholder="Label (optional, e.g. Pre-1919 + 130+ m²)"
+                value={customLabel}
+                onChange={(e) => setCustomLabel(e.target.value)}
+                style={{
+                  padding: '0.35rem 0.55rem',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--border-strong)',
+                  fontSize: '0.8rem',
+                  background: '#FFFFFF',
+                }}
+                data-testid="robustness-custom-label"
+              />
+              <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+                <select
+                  className="m3-select"
+                  value={customEstimator}
+                  onChange={(e) => setCustomEstimator(e.target.value as CustomSpecEstimator)}
+                  style={{ flex: 1, fontSize: '0.78rem' }}
+                  aria-label="Estimator for custom comparison row"
+                  data-testid="robustness-custom-estimator"
+                >
+                  <option value="panel_fe">Panel FE (N=92)</option>
+                  <option value="lodo_cv">23-Fold LODO-CV</option>
+                  <option value="wls_pop">Pop-Weighted WLS</option>
+                  <option value="cross_section">Cross-Section (N=23)</option>
+                </select>
+                <button
+                  type="button"
+                  className="btn-editorial"
+                  onClick={handleAddCustomComparison}
+                  style={{ padding: '0.38rem 0.7rem', fontSize: '0.78rem', whiteSpace: 'nowrap' }}
+                  data-testid="robustness-add-custom-btn"
+                >
+                  + Add Row
+                </button>
+              </div>
+            </div>
+          </aside>
         </div>
 
-        {/* Full 14-row Specifications Table */}
+        {/* Full Live Specifications Matrix */}
         <DataTable
-          caption="Complete 14-Specification Robustness Matrix (R² in %, MAE in pp)"
+          caption={`Complete Robustness Matrix (${visibleRows.length} Specifications: Econometric Tests + Custom Comparisons, R² in %, MAE in pp)`}
           columns={specColumns}
-          rows={data.robustness.specifications}
-          rowKey={(r) => r.specification}
+          rows={visibleRows}
+          rowKey={(r) => r.id}
           testId="robustness-spec-table"
         />
 
@@ -449,72 +673,30 @@ export function RobustnessSection({
         <div className="grid-2" data-testid="robustness-lodo-chart">
           <div className="m3-stack-sm">
             <DataTable
-              caption="23-Fold LODO-CV Per-Cohort Error & Signed R² (5-Var vs. 6-Var)"
+              caption="23-Fold LODO-CV Per-Cohort Error & Signed R² (Baseline vs. Active Selection)"
               columns={lodoCohortColumns}
-              rows={data.robustness.lodo_cohort_mae}
+              rows={suite.lodoCohortMae}
               rowKey={(r) => r.cohort}
               testId="robustness-lodo-cohort-table"
             />
-            <InfoNote title="Out-of-Sample Rescue of Older Cohorts" tone="insight">
-              Adding <code>share_mid_flat</code> cuts out-of-sample Seniors (65+) MAE by more than
-              half (from <strong>2.116 pp</strong> to <strong>0.881 pp</strong>) and lifts 50–64
-              out-of-sample R² from <strong>−44.0%</strong> to <strong>+36.2%</strong>.
+            <InfoNote title="Out-of-Sample Generalization Check" tone="insight">
+              Trains exclusively on 22 districts and predicts all 4 years of the held-out district.
+              Current selection achieves <strong>{formatPctValue(suite.lodoR2Pct, 2)}</strong>{' '}
+              out-of-sample CoDa R² across all 23 folds (compared to{' '}
+              <strong>{formatPctValue(suite.baselineLodoR2Pct, 2)}</strong> in the 4-Var Core).
             </InfoNote>
           </div>
 
           <DataTable
             caption="23-Fold LODO Out-of-Sample Folds by District (Click Row to Inspect)"
             columns={worstFoldsColumns}
-            rows={data.robustness.worst_lodo_folds}
+            rows={suite.worstLodoFolds}
             rowKey={(r) => r.dist_num}
             initialSortKey="mae6_pp"
             initialSortDir="desc"
             selectedKey={selectedDistrict ?? null}
             onRowClick={onSelectDistrict ? (r) => onSelectDistrict(r.dist_num) : undefined}
             testId="robustness-worst-folds-table"
-          />
-        </div>
-
-        {/* 6-Var Coefficient Stability */}
-        <div className="editorial-card">
-          <div className="m3-chart-header">
-            <div>
-              <h3 className="m3-chart-title">
-                6-Variable CLR Coefficient Stability Across Estimators
-              </h3>
-              <p className="m3-chart-subtitle">
-                Compare Panel FE (N=92), Cross-Section (N=23), Population-Weighted WLS (N=92), and
-                Drop District 1 (N=88) across all 30 predictor × cohort parameters.
-              </p>
-            </div>
-            <div className="m3-field-group">
-              <label htmlFor="stability-pred-select" className="m3-field-label">
-                Predictor
-              </label>
-              <select
-                id="stability-pred-select"
-                className="m3-select"
-                value={stabilityPredictor}
-                onChange={(e) =>
-                  setStabilityPredictor(e.target.value as 'all' | Predictor6Key)
-                }
-                data-testid="robustness-stability-predictor-filter"
-              >
-                {STABILITY_PREDICTORS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <DataTable
-            caption="6-Var CLR Coefficient Stability Across FE, Cross-Section, WLS & Drop-D1"
-            columns={stabilityColumns}
-            rows={filteredStabilityRows}
-            rowKey={(r) => `${r.predictor}-${r.cohort}`}
-            testId="robustness-stability-table"
           />
         </div>
       </div>

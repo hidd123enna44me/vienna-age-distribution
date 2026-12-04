@@ -50,6 +50,15 @@ test.describe('Vienna Open-Data Workbench (CC BY 4.0 Public Edition) — E2E & C
 
     await page.getByTestId('nav-tab-robustness').click();
     await expect(page.locator('#robustness')).toBeVisible();
+    await expect(page.getByTestId('robustness-spec-table')).toContainText(/Single-Year Cross-Section \(2021\)/);
+    await expect(page.getByTestId('robustness-spec-table')).toContainText(/Single-Year Cross-Section \(2024\)/);
+    await expect(page.getByTestId('robustness-stability-table')).toHaveCount(0);
+    await page.getByTestId('robustness-custom-label').fill('Custom Test Bench');
+    await page.getByTestId('robustness-add-custom-btn').click();
+    await expect(page.getByTestId('robustness-spec-table')).toContainText(/Custom Test Bench/);
+    await page.getByTestId('robustness-delete-row-pooled_no_fe').click();
+    await expect(page.getByTestId('robustness-restore-btn')).toBeVisible();
+    await page.getByTestId('robustness-restore-btn').click();
     expect(await page.locator('body').innerText()).not.toMatch(/rent_sqm|immopreise/i);
 
     await page.getByTestId('nav-tab-spatial').click();

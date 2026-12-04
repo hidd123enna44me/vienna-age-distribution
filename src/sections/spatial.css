@@ -80,11 +80,16 @@
 
 .map-district-path {
   cursor: pointer;
+  outline: none;
   transition: opacity 0.15s ease;
 }
 
 .map-district-path:hover {
   opacity: 0.88;
+}
+
+.map-district-path:focus {
+  outline: none;
 }
 
 .map-district-path:focus-visible {

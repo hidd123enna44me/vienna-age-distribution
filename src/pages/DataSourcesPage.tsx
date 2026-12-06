@@ -18,6 +18,13 @@ const PROVENANCE_ROWS: SourceProvenanceRow[] = [
     definition: '5-part closed demographic simplex across all 23 Viennese districts (Σ p_k = 1.000).',
   },
   {
+    dataset: 'age_historic.xlsx',
+    variable: 'p_u15..p_65p, age_total (1991, 2001, 2011–2021)',
+    source: 'Statistik Austria — data.statistik.gv.at / STATcube (Zensus & Abgestimmte Erwerbsstatistik Zeitreihe)',
+    license: 'CC BY 4.0',
+    definition: 'Historical district age-cohort time series stitched onto age.xlsx (2021–2024) for long-panel TWFE DiD, event study, and 33-year persistence analysis.',
+  },
+  {
     dataset: 'dwelling size.xlsx',
     variable: 'avg_dwelling_size, dw_small, share_mid_flat, dw_large, dw_u35..dw_130p',
     source: 'Statistik Austria — data.statistik.gv.at / STATcube (Gebäude- und Wohnungszählung, 2021–2024)',

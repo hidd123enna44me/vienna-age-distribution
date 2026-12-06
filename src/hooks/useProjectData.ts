@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type {
   DistrictSummary,
   ExplorerPanelDataset,
+  HistoricalAgeDataset,
   ModelsSummary,
   PanelDataset,
   RobustnessSuite,
@@ -17,6 +18,7 @@ export interface ProjectData {
   robustness: RobustnessSuite;
   spatial: SpatialEconometrics;
   explorer: ExplorerPanelDataset;
+  historical: HistoricalAgeDataset;
 }
 
 let cachedDataPromise: Promise<ProjectData> | null = null;
@@ -47,7 +49,8 @@ function loadAllProjectData(forceReload = false): Promise<ProjectData> {
       fetchJsonAsset<RobustnessSuite>(base, 'robustness_suite.json'),
       fetchJsonAsset<SpatialEconometrics>(base, 'spatial_econometrics.json'),
       fetchJsonAsset<ExplorerPanelDataset>(base, 'explorer_panel.json'),
-    ]).then(([geojson, districts, panel, models, robustness, spatial, explorer]) => ({
+      fetchJsonAsset<HistoricalAgeDataset>(base, 'historical_age_1991_2024.json'),
+    ]).then(([geojson, districts, panel, models, robustness, spatial, explorer, historical]) => ({
       geojson,
       districts,
       panel,
@@ -55,6 +58,7 @@ function loadAllProjectData(forceReload = false): Promise<ProjectData> {
       robustness,
       spatial,
       explorer,
+      historical,
     }));
   }
   return cachedDataPromise;

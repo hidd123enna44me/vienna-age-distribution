@@ -454,3 +454,27 @@ export interface ExplorerPanelDataset {
   rows: ExplorerRow[];
   districts: ExplorerRow[];
 }
+
+export interface HistoricalAgeRow {
+  year: number;
+  dist_num: number;
+  district_name: string;
+  age_total: number;
+  p_u15: number;
+  p_15_29: number;
+  p_30_49: number;
+  p_50_64: number;
+  p_65p: number;
+}
+
+export interface HistoricalAgeDataset {
+  meta: {
+    source: string;
+    license: string;
+    years: number[];
+    annual_panel_years: number[];
+    n_total: number;
+    n_annual_panel: number;
+  };
+  rows: HistoricalAgeRow[];
+}

@@ -65,6 +65,16 @@ test.describe('Vienna Open-Data Workbench (CC BY 4.0 Public Edition) — E2E & C
     await expect(page.locator('#spatial')).toBeVisible();
     expect(await page.locator('body').innerText()).not.toMatch(/rent_sqm|immopreise/i);
 
+    await page.getByTestId('nav-tab-historical').click();
+    await expect(page.getByTestId('historical-causal-page')).toBeVisible();
+    await expect(page.getByTestId('historical-did-table')).toContainText(/Children/);
+    await page.getByTestId('causal-preset-outer_boom_4').click();
+    await page.getByTestId('historical-chart-view').getByText('33-Yr Paths (1991–24)').click();
+    await expect(page.getByTestId('causal-trajectories-chart')).toBeVisible();
+    await page.getByTestId('historical-chart-view').getByText('1991 vs. 2024 Lock-In').click();
+    await expect(page.getByTestId('causal-persistence-chart')).toBeVisible();
+    expect(await page.getByTestId('historical-causal-page').innerText()).not.toMatch(/\bNaN\b|\bundefined\b/);
+
     await page.getByTestId('nav-tab-sources').click();
     await expect(page.getByTestId('methodology-sources-table')).toContainText(/CC BY 4\.0/);
     expect(await page.getByTestId('data-sources-page').innerText()).not.toMatch(/immopreise|vienna_districts_trend/i);

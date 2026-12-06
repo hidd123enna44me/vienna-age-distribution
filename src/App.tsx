@@ -4,6 +4,7 @@ import { WorkbenchPage } from './pages/WorkbenchPage';
 import { DistrictExplorerPage } from './pages/DistrictExplorerPage';
 import { DataSourcesPage } from './pages/DataSourcesPage';
 import { FiguresArchivePage } from './pages/FiguresArchivePage';
+import { HistoricalCausalPage } from './pages/HistoricalCausalPage';
 import { RobustnessSection } from './sections/RobustnessSection';
 import { SpatialEconometricsSection } from './sections/SpatialEconometricsSection';
 import { runLiveRegression, type EstimatorId } from './utils/liveRegression';
@@ -14,6 +15,7 @@ type PageTabId =
   | 'explorer'
   | 'robustness'
   | 'spatial'
+  | 'historical'
   | 'sources'
   | 'figures';
 
@@ -22,6 +24,7 @@ const NAV_TABS: ReadonlyArray<{ id: PageTabId; label: string }> = [
   { id: 'explorer', label: 'District Explorer' },
   { id: 'robustness', label: 'Robustness Suite' },
   { id: 'spatial', label: 'Spatial Econometrics' },
+  { id: 'historical', label: 'Historical Causal' },
   { id: 'sources', label: 'Data & Licenses' },
   { id: 'figures', label: 'Figures Archive' },
 ];
@@ -185,6 +188,16 @@ export function App() {
                 onSelectDistrict={setSelectedDistrict}
               />
             </div>
+          </SectionErrorBoundary>
+        )}
+
+        {activeTab === 'historical' && (
+          <SectionErrorBoundary sectionName="Historical Causal Analysis">
+            <HistoricalCausalPage
+              data={data}
+              selectedDistrict={selectedDistrict}
+              onSelectDistrict={setSelectedDistrict}
+            />
           </SectionErrorBoundary>
         )}
 

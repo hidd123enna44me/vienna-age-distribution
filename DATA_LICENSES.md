@@ -8,6 +8,7 @@ This **public publication edition (`webapp-public/`)** contains **only** openly 
 
 - **Datasets Included:**
   - `age.xlsx` (Population by 5 age cohorts across Vienna's 23 districts, 2021–2024)
+  - `age_historic.xlsx` (Historical Census & Abgestimmte Erwerbsstatistik Zeitreihe age cohorts, 1991, 2001, 2011–2021)
   - `dwelling size.xlsx` (Resident housing distribution across 7 statutory floor-space brackets, 2021–2024)
   - `education.xlsx` (Highest completed education among residents aged 15+, 2021–2024)
   - `migration.xlsx` (1st- and 2nd-generation migration background shares, 2021–2024)

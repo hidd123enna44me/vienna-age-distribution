@@ -32,16 +32,16 @@ An interactive browser-based **Compositional Data Analysis (CoDa)**, **Spatial E
 All bundled datasets are strictly open-licensed (**CC BY 4.0**) with private/restricted sources excluded:
 
 - **Statistik Austria (STATcube — `data.statistik.gv.at`):**
-  - `age.xlsx` (2021–2024 population by 5 age cohorts across Vienna's 23 districts)
-  - `age_historic.xlsx` (1991, 2001, and 2011–2021 historical age-cohort time series)
-  - `dwelling size.xlsx` (statutory floor-area brackets `<35 m²` to `130+ m²` and mean floor space)
-  - `construction_period.xlsx` (building construction periods grouped into 5 historical eras: `Pre-1919` to `2001–Present`)
-  - `rechtsverhältnis.xlsx` (occupancy legal tenure: house ownership, condominium, main tenancy, other)
-  - `education.xlsx` (educational attainment strata among residents aged 15+)
-  - `migration.xlsx` (1st- and 2nd-generation migration background shares)
-  - `municipal housing.xlsx` (building ownership structure: municipal *Gemeindebau*, cooperative GBV, private, corporate)
+  - **Demographic Age Structure (2021–2024):** Population across 5 age cohorts for all 23 Viennese districts (*Abgestimmte Erwerbsstatistik*).
+  - **Historical Demographic Time Series (1991, 2001, 2011–2021):** Long-run census and register-based population series by age cohort (*Zensus & Abgestimmte Erwerbsstatistik Zeitreihe*).
+  - **Dwelling Size Distribution (2021–2024):** Resident population across 7 statutory floor-area brackets (`<35 m²` to `130+ m²`) and mean dwelling size (*Gebäude- und Wohnungszählung*).
+  - **Building Construction Period (2021–2024):** Resident population grouped into 5 historical construction eras (`Pre-1919` to `2001–Present`, *Bauperiode des Gebäudes*).
+  - **Occupancy Legal Tenure (2021–2024):** Primary-residence legal title separating house ownership, condominiums, main tenancy, and other (*Rechtsverhältnis Hauptwohnsitz*).
+  - **Educational Attainment (2021–2024):** Highest completed education among residents aged 15+ (*Höchste abgeschlossene Bildung*).
+  - **Migration Background (2021–2024):** 1st- and 2nd-generation migration background shares (*Migrationshintergrund*).
+  - **Building Ownership Structure (2021–2024):** Municipal (*Gemeindebau*), limited-profit cooperative (GBV), private, and corporate housing shares (*Eigentumsverhältnis des Gebäudes*).
 - **City of Vienna OGD (`data.wien.gv.at`):**
-  - `BEZIRKSGRENZEOGD` (`vienna_districts.geojson` — official district boundaries, areas, and centroids)
+  - **District Boundaries (`BEZIRKSGRENZEOGD`):** Official municipal district polygons, areas, and centroids.
 
 ---
 
